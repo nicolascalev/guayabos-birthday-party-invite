@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Birthday in Guayabos</title>
+<meta name="claude:search" content="A birthday party invitation for Saturday, January 9 at 11 am in Guayabos. Guests read what to bring and RSVP with names, ID numbers and a license plate. It looks like a volleyball court, a soccer field and a pool seen from above, with a ball to keep in the air. English and Spanish.">
+<meta name="description" content="Saturday, January 9, 11 am. Volleyball, soccer and pool. Tap to RSVP.">
+<meta property="og:title" content="It's my birthday. You're invited!">
+<meta property="og:description" content="Saturday, January 9, 11 am, Guayabos. Tap to RSVP.">
+<!--OG-->
+<style>
+@font-face{font-family:Anybody;src:url(anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
+:root{color-scheme:light;--guava:#e8425f;--guava2:#d63351;--ink:#2a0711;--grass:#2f9e4f;--grass2:#288c45;--deep:#06331a;--pool:#12b5cf;--navy:#04303f;--sun:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--pool);color:var(--ink);font:500 17px/1.5 Anybody,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-stretch:150%;font-weight:900;line-height:1;margin:0;text-wrap:balance}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-stretch:115%;text-decoration:none;cursor:pointer}
+.btn:active{transform:translateY(2px)}
+
+/* volleyball court */
+#court{position:relative;min-height:100svh;background:var(--guava2);padding:clamp(14px,2.5vw,32px);display:grid;overflow:hidden}
+.lines{position:relative;border:6px solid #fff;background:var(--guava);display:grid;grid-template-columns:1fr 1fr}
+.half{padding:clamp(20px,4vw,56px);display:flex;flex-direction:column;justify-content:center;position:relative}
+.half+.half{align-items:center}
+.net{position:absolute;left:50%;top:-22px;bottom:-22px;width:14px;margin-left:-7px;background:repeating-linear-gradient(0deg,#fff 0 3px,#0000 3px 10px),var(--ink);box-shadow:14px 12px 0 #0002}
+h1{color:#fff;line-height:1.08;font-size:clamp(36px,5.2vw,82px)}
+.when{color:#fff;font-size:clamp(20px,2vw,30px);font-weight:800;line-height:1.25;margin:22px 0 26px}
+.when span{display:block}
+#lang{position:absolute;right:clamp(28px,4vw,52px);top:clamp(28px,4vw,52px);z-index:3;min-height:44px;padding:6px 18px;background:#fff;color:var(--ink)}
+#ball{position:relative;width:min(34vw,52svh);aspect-ratio:1;border:0;padding:0;background:none;border-radius:50%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#ball i{position:absolute;inset:0;border-radius:50%;background:#2a071155;transform:translate(9%,11%)}
+#ball svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+#score{position:absolute;bottom:clamp(14px,3vw,36px);left:12px;right:12px;margin:0;color:#fff;font-weight:800;text-align:center}
+#score span{background:var(--guava);padding:4px 14px;border-radius:99px}
+
+/* soccer field */
+#field{position:relative;background:repeating-linear-gradient(90deg,var(--grass) 0 12.5%,var(--grass2) 12.5% 25%);color:#fff;padding:clamp(56px,8vw,110px) max(6vw,24px);overflow:hidden}
+#field::before{content:"";position:absolute;width:min(70vw,620px);aspect-ratio:1;border:6px solid #fff;opacity:.32;border-radius:50%;left:50%;top:0;transform:translate(-50%,-50%)}
+#field::after{content:"";position:absolute;inset:0 0 auto;height:6px;background:#fff}
+.in{position:relative;max-width:1160px;margin:auto}
+#field h2,#pool h2{font-size:clamp(30px,4vw,52px)}
+.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,40px);list-style:none;margin:36px 0 clamp(48px,7vw,88px);padding:0;text-align:center;font-weight:800;font-size:clamp(15px,1.8vw,22px)}
+.kit svg{width:min(100%,190px);display:block;margin:0 auto 14px;overflow:visible}
+.two{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(36px,6vw,88px);align-items:start}
+.big{font-size:clamp(32px,4.6vw,60px)}
+.two p{margin:16px 0 0;font-size:19px;font-weight:600;max-width:32ch}
+.maps{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.maps iframe{width:100%;height:260px;border:6px solid #fff}
+#field .btn{background:#fff;color:var(--deep)}
+
+/* pool */
+#pool{background:var(--pool) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='110'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.27' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M0 25Q20 5 42 24T84 22T126 28T160 25M42 24Q36 52 58 72T62 110M126 28Q138 56 112 78T62 110M0 80Q26 62 58 72T112 78T160 80M62 0Q70 12 84 22'/%3E%3C/g%3E%3C/svg%3E");border-top:26px solid #f3ead9;box-shadow:inset 0 14px 0 #0a7f9a;padding:clamp(56px,7vw,96px) max(4vw,16px) 40px;color:var(--navy)}
+.mat{max-width:680px;margin:auto;background:#fff;border-radius:28px;padding:clamp(24px,5vw,48px);box-shadow:16px 20px 0 #04303f38}
+fieldset{border:0;padding:0;margin:28px 0 0}
+legend,label.f{font-weight:800;padding:0;display:block;margin-bottom:8px}
+input[type=text]{width:100%;min-height:52px;border:3px solid var(--navy);border-radius:14px;padding:8px 14px;background:#fff;font-size:17px}
+input[aria-invalid=true]{border-color:#c4153a;background:#fff0f2}
+#pool :focus-visible{outline-color:var(--guava)}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts label{position:relative;flex:1 1 130px;cursor:pointer}
+.opts input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opts span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:8px 14px;border:3px solid var(--navy);border-radius:14px;font-weight:700}
+.opts input:checked+span{background:var(--navy);color:#fff}
+.opts input:focus-visible+span{outline:4px solid var(--guava);outline-offset:3px}
+.person{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-bottom:18px;padding:0}
+.rm{grid-column:1/-1;justify-self:start}
+.link{background:none;border:0;padding:8px 0;min-height:44px;font-weight:800;text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left}
+small{display:block;font-size:15px;line-height:1.4;margin-top:8px}
+.gap{margin-top:28px}
+#err{color:#b01033;font-weight:800;margin:20px 0 0}
+#send{width:100%;margin-top:24px;background:var(--guava2);font-size:19px;min-height:60px}
+#send[disabled]{opacity:.65;cursor:wait}
+.hp{position:absolute;left:-9999px}
+#done .btn{background:var(--navy)}
+#done .maps{margin:26px 0 12px}
+footer{text-align:center;font-weight:700;padding:40px 0 10px}
+#sample{background:var(--sun);color:var(--ink);text-align:center;padding:10px 16px;font-weight:700;font-size:15px}
+
+@media(max-width:720px){
+.lines{grid-template-columns:none;grid-template-rows:auto 1fr}
+.half{padding:26px 18px 30px;justify-content:flex-start}.half+.half{justify-content:center;padding:44px 12px 62px}
+h1{font-size:clamp(32px,10.4vw,50px);padding-right:0;margin-top:58px}
+#lang{right:34px;top:34px}
+.net{left:-20px;right:-20px;top:-7px;bottom:auto;width:auto;height:14px;margin:0;background:repeating-linear-gradient(90deg,#fff 0 3px,#0000 3px 10px),var(--ink)}
+#ball{width:min(60vw,36svh)}
+.two,.person{grid-template-columns:minmax(0,1fr)}
+#field{background:repeating-linear-gradient(0deg,var(--grass) 0 90px,var(--grass2) 90px 180px)}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<div id="sample" hidden data-t="sample">Preview: answers aren't saved yet.</div>
+<header id="court"><button id="lang" class="btn" type="button">Español</button>
+<div class="lines">
+<div class="half"><h1 data-t="title">It's my birthday and you're invited</h1>
+<p class="when"><span data-t="date">Saturday, January 9</span><span data-t="time">11 am, Guayabos</span><span id="count"></span></p>
+<div><a class="btn" href="#pool" data-t="cta">Are you coming?</a></div></div>
+<div class="half"><i class="net"></i><button id="ball" type="button" aria-label="Ball"><i></i><svg viewBox="-100 -100 200 200" aria-hidden="true"></svg></button>
+<p id="score"><span></span></p></div></div></header>
+
+<main>
+<section id="field"><div class="in">
+<h2 data-t="kit">Bring clothes for all three</h2>
+<ul class="kit"><li><svg id="k0" viewBox="-100 -100 200 200" aria-hidden="true"></svg><span data-t="g0">Volleyball</span></li><li><svg id="k1" viewBox="-100 -100 200 200" aria-hidden="true"></svg><span data-t="g1">Soccer</span></li><li><svg id="k2" viewBox="-100 -100 200 200" aria-hidden="true"></svg><span data-t="g2">Pool</span></li></ul>
+<div class="two"><div><h2 class="big" data-t="drinks">Only bring drinks</h2><p data-t="glass">No glass bottles, please. Cans and plastic are perfect.</p></div>
+<div><h2 class="big">Guayabos</h2><p id="where"></p><div class="maps" id="map"></div></div></div>
+</div></section>
+
+<section id="pool"><div class="mat">
+<form id="form" novalidate>
+<h2 data-t="rsvp">Are you coming?</h2>
+<fieldset><legend class="hp" data-t="rsvp">Are you coming?</legend><div class="opts"><label><input type="radio" name="coming" id="yes" value="yes" checked><span data-t="yes">I'm in</span></label><label><input type="radio" name="coming" id="no" value="no"><span data-t="no">Can't make it</span></label></div></fieldset>
+<div class="gap" id="people"></div>
+<div id="extra">
+<button class="link" type="button" id="add" data-t="add">Add someone coming with you</button>
+<small data-t="priv">Only the host sees ID numbers and plates.</small>
+<fieldset><legend data-t="car">Are you bringing a car?</legend><div class="opts"><label><input type="radio" name="car" id="car1" value="1"><span data-t="car1">Yes</span></label><label><input type="radio" name="car" id="car0" value="0"><span data-t="car0">No, or riding with someone</span></label></div></fieldset>
+<div class="gap" id="platebox" hidden><label class="f" for="plate" data-t="plate">License plate</label><input type="text" id="plate" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
+<fieldset><legend data-t="play">What are you up for?</legend><div class="opts"><label><input type="checkbox" name="game" id="gm0" value="Volleyball"><span data-t="g0">Volleyball</span></label><label><input type="checkbox" name="game" id="gm1" value="Soccer"><span data-t="g1">Soccer</span></label><label><input type="checkbox" name="game" id="gm2" value="Pool"><span data-t="g2">Pool</span></label></div></fieldset>
+<div class="gap"><label class="f" for="drink" data-t="drink">What drinks are you bringing? (optional)</label><input type="text" id="drink" maxlength="120" autocomplete="off"></div>
+</div>
+<div class="hp" aria-hidden="true"><label>Website<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
+<p id="err" role="alert" hidden></p>
+<button class="btn" id="send" data-t="send">Send my answer</button>
+</form>
+<div id="done" hidden tabindex="-1"><h2 id="dh"></h2><p id="dp"></p>
+<div class="maps" id="cal"><a class="btn" id="gcal" target="_blank" rel="noopener" data-t="gcal">Add to Google Calendar</a><a class="btn" href="party.ics" data-t="ical">Apple or other calendar</a></div>
+<button class="link" type="button" id="edit" data-t="edit">Change my answer</button></div>
+</div><footer data-t="foot">See you by the pool.</footer></section>
+</main>
+<script>{
+// ---- Edit here. Fill in lat and lng to turn on the map. ----
+const PARTY={lat:null,lng:null,place:''};
+const PREVIEW=false;
+
+const T={en:{sample:"Preview: answers aren't saved yet.",title:"It's my birthday and you're invited",date:'Saturday, January 9',time:'11 am, Guayabos',cta:'Are you coming?',kit:'Bring clothes for all three',g0:'Volleyball',g1:'Soccer',g2:'Pool',drinks:'Only bring drinks',glass:'No glass bottles, please. Cans and plastic are perfect.',rsvp:'Are you coming?',yes:"I'm in",no:"Can't make it",add:'Add someone coming with you',priv:'Only the host sees ID numbers and plates.',car:'Are you bringing a car?',car1:'Yes',car0:'No, or riding with someone',plate:'License plate',play:'What are you up for?',drink:'What drinks are you bringing? (optional)',send:'Send my answer',gcal:'Add to Google Calendar',ical:'Apple or other calendar',edit:'Change my answer',foot:'See you by the pool.',
+name:'Your name',id:'ID number',name2:'Their name',id2:'Their ID number',rm:'Remove this person',soon:'The exact spot is coming soon. It will show up here, on this same link.',tap:'Tap the ball. Keep it up!',up:(n,b)=>`${n} in a row. Best: ${b}`,days:n=>n>1?`${n} days to go`:n===1?'Tomorrow!':n===0?'Today!':'',sending:'Sending…',eName:'Add a full name for each person.',eId:'Check the ID number: 5 to 25 letters or numbers.',eCar:'Tell us if you are bringing a car.',ePlate:'Add your license plate.',eNet:"That didn't go through. Your answers are still here, so try again in a moment.",inH:n=>n>1?`You're in, all ${n} of you`:"You're in",inP:'Saturday, January 9, 11 am. Bring drinks, no glass, and clothes for volleyball, soccer and pool.',outH:"We'll miss you",outP:'If plans change, you can update your answer here.',ball:'Ball: tap to keep it in the air',ev:'Birthday party',evd:'Bring drinks (no glass bottles) and clothes for volleyball, soccer and pool.'},
+es:{sample:'Vista previa: las respuestas todavía no se guardan.',title:'Es mi cumple y te quiero ahí',date:'Sábado 9 de enero',time:'11 a. m., Guayabos',cta:'¿Venís?',kit:'Traé ropa para los tres',g0:'Voleibol',g1:'Fútbol',g2:'Piscina',drinks:'Solo traé bebidas',glass:'Sin botellas de vidrio, por favor. Latas y plástico, perfecto.',rsvp:'¿Venís?',yes:'¡Ahí estaré!',no:'No puedo ir',add:'Agregar a alguien que viene con vos',priv:'Solo quien organiza ve las cédulas y placas.',car:'¿Traés carro?',car1:'Sí',car0:'No, o voy con alguien',plate:'Número de placa',play:'¿A qué te apuntás?',drink:'¿Qué bebidas traés? (opcional)',send:'Enviar respuesta',gcal:'Agregar a Google Calendar',ical:'Apple u otro calendario',edit:'Cambiar mi respuesta',foot:'Nos vemos en la piscina.',
+name:'Tu nombre',id:'Número de cédula',name2:'Su nombre',id2:'Su número de cédula',rm:'Quitar a esta persona',soon:'El punto exacto viene pronto. Va a aparecer aquí, en este mismo enlace.',tap:'Tocá la bola. ¡Que no caiga!',up:(n,b)=>`${n} seguidas. Récord: ${b}`,days:n=>n>1?`Faltan ${n} días`:n===1?'¡Es mañana!':n===0?'¡Es hoy!':'',sending:'Enviando…',eName:'Agregá el nombre completo de cada persona.',eId:'Revisá la cédula: de 5 a 25 letras o números.',eCar:'Contanos si traés carro.',ePlate:'Agregá tu número de placa.',eNet:'No se pudo enviar. Tus respuestas siguen aquí, intentá de nuevo en un momento.',inH:n=>n>1?`¡Listo, vienen ${n}!`:'¡Listo, venís!',inP:'Sábado 9 de enero, 11 a. m. Traé bebidas, sin vidrio, y ropa para voleibol, fútbol y piscina.',outH:'Nos vas a hacer falta',outP:'Si cambian los planes, podés actualizar tu respuesta aquí.',ball:'Bola: tocá para que no caiga',ev:'Fiesta de cumpleaños',evd:'Traer bebidas (sin botellas de vidrio) y ropa para voleibol, fútbol y piscina.'}};
+const $=i=>document.getElementById(i);
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let lang=store.get('lang')||((navigator.language||'').startsWith('es')?'es':'en'),t=T[lang];
+
+// balls
+const spin=(n,s)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${i*360/n})">${s(i)}</g>`).join('');
+let uid=0;
+const wrap=(base,s)=>{const c='c'+uid++;return `<clipPath id="${c}"><circle r="98"/></clipPath><g clip-path="url(#${c})"><circle r="98" fill="${base}"/>${s}<path d="M-98 -20A98 98 0 1 0 70 -70A104 104 0 0 1 -98 -20Z" fill="#2a0711" opacity=".16"/><ellipse cx="-42" cy="-52" rx="24" ry="13" transform="rotate(-42 -42 -52)" fill="#fff" opacity=".55"/></g>`};
+const BALLS=[
+()=>wrap('#fff',spin(3,i=>`<path d="M0 0Q35 -45 0 -100A100 100 0 0 1 86.6 50Q21.5 52.8 0 0Z" fill="${['#ffd23f','#fff','#1d6fd8'][i]}"/><path d="M15 -22Q62 -44 40 -96M18 6Q72 -8 84 -60" fill="none" stroke="#2a0711" stroke-width="3.5"/><path d="M0 0Q35 -45 0 -100" fill="none" stroke="#2a0711" stroke-width="4.5"/>`)),
+()=>wrap('#fff','<path d="M0 -31L29.5 -9.6L18.2 25.1L-18.2 25.1L-29.5 -9.6Z" fill="#1c1420"/>'+spin(5,()=>'<path d="M0 -31V-62M0 -62L-32 -78M0 -62L32 -78" stroke="#1c1420" stroke-width="4.5"/><path d="M-22 -73L0 -62L22 -73L20 -104H-20Z" fill="#1c1420"/>')),
+()=>wrap('#fff',spin(6,i=>`<path d="M0 0Q26 -52 0 -100A100 100 0 0 1 86.6 -50Q58 -4 0 0Z" fill="${['#e8425f','#fff','#ffd23f','#fff','#12b5cf','#fff'][i]}"/>`)+'<circle r="13" fill="#fff"/>')];
+BALLS.forEach((b,i)=>$('k'+i).innerHTML=b());
+
+// keep-it-up: seen from above, so height is size and the shadow slides away
+const ball=$('ball'),art=ball.querySelector('svg'),shade=ball.querySelector('i'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let kind=0,n=0,best=store.get('best')||0,z=0,v=0,r=0,vr=0,last=0,live=false;
+const show=k=>{kind=k%3;art.innerHTML=BALLS[kind]()};show(0);
+const score=()=>$('score').firstChild.textContent=n?t.up(n,best):t.tap;
+const paint=()=>{art.style.transform=`translate(${-z*7}%,${-z*9}%) rotate(${r}deg) scale(${1+z*.26})`;shade.style.transform=`translate(${9+z*24}%,${11+z*28}%) scale(${1-z*.12})`};
+const tick=now=>{const d=Math.max(0,Math.min(.03,(now-last)/1000));last=now;v-=3.4*d;z+=v*d;r+=vr*d;
+ if(z<=0&&v<0){z=0;if(n){n=0;score()}v=-v*.45;vr*=.5;if(v<.25){live=false;v=0}}paint();if(live)requestAnimationFrame(tick)};
+ball.onclick=()=>{n++;if(n>best){best=n;store.set('best',best)}if(n%5===0)show(kind+1);score();if(calm)return;
+ v=1.75;vr=(Math.random()-.5)*420;if(!live){live=true;last=performance.now();requestAnimationFrame(tick)}};
+
+// people
+let people=[{name:'',id:''}];
+const drawPeople=()=>{const box=$('people'),yes=$('yes').checked;box.textContent='';
+ people.slice(0,yes?10:1).forEach((p,i)=>{const row=document.createElement('div');row.className='person';if(!yes)row.style.gridTemplateColumns='minmax(0,1fr)';
+  for(const k of yes?['name','id']:['name']){const w=document.createElement('div'),l=document.createElement('label'),f=document.createElement('input');
+   f.type='text';f.id=k+i;f.maxLength=k==='id'?25:80;f.autocomplete=k==='name'&&!i?'name':'off';f.value=p[k];f.oninput=()=>{p[k]=f.value;f.removeAttribute('aria-invalid')};
+   l.className='f';l.htmlFor=f.id;l.textContent=t[k+(i?'2':'')];w.append(l,f);row.append(w)}
+  if(i){const b=document.createElement('button');b.type='button';b.className='link rm';b.textContent=t.rm;b.onclick=()=>{people.splice(i,1);drawPeople();$('add').focus()};row.append(b)}
+  box.append(row)});
+ $('extra').hidden=!yes;$('add').hidden=people.length>=10};
+$('add').onclick=()=>{people.push({name:'',id:''});drawPeople();$('name'+(people.length-1)).focus()};
+$('yes').onchange=$('no').onchange=drawPeople;
+$('car1').onchange=$('car0').onchange=()=>{$('platebox').hidden=!$('car1').checked};
+$('plate').oninput=()=>$('plate').removeAttribute('aria-invalid');
+
+// send
+let saved=store.get('rsvp');
+const err=(m,el)=>{$('err').textContent=m;$('err').hidden=!m;if(el){if(el.type==='text')el.setAttribute('aria-invalid','true');el.focus()}};
+const done=()=>{$('form').hidden=!!saved;$('done').hidden=!saved;if(!saved)return;$('dh').textContent=saved.coming?t.inH(saved.n):t.outH;$('dp').textContent=saved.coming?t.inP:t.outP;$('cal').hidden=!saved.coming};
+const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
+let rsvpId=saved?.rsvpId||newId();
+$('form').onsubmit=async e=>{e.preventDefault();err('');const coming=$('yes').checked,list=people.slice(0,coming?10:1).map(p=>({name:p.name.trim(),id:coming?p.id.trim():''}));
+ for(let i=0;i<list.length;i++){if(list[i].name.length<2)return err(t.eName,$('name'+i));if(coming&&!(/^[\p{L}\d .-]{5,25}$/u.test(list[i].id)&&/\d/.test(list[i].id)))return err(t.eId,$('id'+i))}
+ if(coming&&!$('car1').checked&&!$('car0').checked)return err(t.eCar,$('car1'));
+ const plate=coming&&$('car1').checked?$('plate').value.trim().toUpperCase():'';if(coming&&$('car1').checked&&plate.length<3)return err(t.ePlate,$('plate'));
+ const b=$('send');b.disabled=true;b.textContent=t.sending;
+ try{if(!PREVIEW){const res=await fetch('/api/rsvp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rsvpId,coming,people:list,plate,games:[...document.querySelectorAll('[name=game]:checked')].map(x=>x.value),drinks:$('drink').value,website:$('website').value})});
+   if(!res.ok||!(await res.json()).ok)throw 0}
+  saved={rsvpId,coming,n:list.length};if(!PREVIEW)store.set('rsvp',saved);done();$('done').focus({preventScroll:true});$('pool').scrollIntoView()}
+ catch{err(t.eNet)}
+ b.disabled=false;b.textContent=t.send};
+$('edit').onclick=()=>{$('form').hidden=false;$('done').hidden=true;$('yes').focus()};
+
+const setLang=()=>{t=T[lang];document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
+ $('lang').textContent=lang==='en'?'Español':'English';$('lang').lang=lang==='en'?'es':'en';ball.setAttribute('aria-label',t.ball);
+ const now=new Date(),d=Math.round((new Date(2027,0,9)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);$('count').textContent=t.days(d);
+ const has=PARTY.lat!=null&&PARTY.lng!=null,q=PARTY.lat+','+PARTY.lng;$('where').textContent=has?PARTY.place:t.soon;
+ $('map').innerHTML=has?`<iframe title="Map" loading="lazy" src="https://www.google.com/maps?q=${q}&z=16&output=embed"></iframe><a class="btn" target="_blank" rel="noopener" href="https://waze.com/ul?ll=${q}&navigate=yes">Waze</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Google Maps</a>`:'';
+ $('gcal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:t.ev,dates:'20270109T110000/20270109T110000',details:t.evd,location:has?q:'Guayabos'});
+ err('');score();drawPeople();done()};
+$('lang').onclick=()=>{lang=lang==='en'?'es':'en';store.set('lang',lang);setLang()};
+$('sample').hidden=!PREVIEW;setLang();
+}</script></body></html>

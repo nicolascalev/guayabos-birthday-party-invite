@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Birthday invite//EN
+BEGIN:VEVENT
+UID:birthday-20270109@invite
+DTSTAMP:20261226T000000Z
+DTSTART:20270109T110000
+SUMMARY:Birthday party
+LOCATION:Guayabos
+DESCRIPTION:Bring drinks (no glass bottles) and clothes for volleyball\, soccer and pool.
+END:VEVENT
+END:VCALENDAR
