@@ -95,7 +95,7 @@ dialog{margin:auto 0 0;border-radius:16px 16px 0 0;width:100%}}
 </div></header>
 <main><div class="in">
 <section><h2 data-t="bring">What to bring</h2><ol id="tracks"></ol></section>
-<section><h2 data-t="tour">On tour</h2><div class="tour"><div class="day"><span data-t="mon">Jan</span><b>9</b></div><div><h3>Guayabos</h3><p class="dim" data-t="tourt">Saturday, 10 am</p></div></div><p class="note" id="where"></p><div id="map"></div>
+<section><h2 data-t="tour">On tour</h2><div class="tour"><div class="day"><span data-t="mon">Jan</span><b>9</b></div><div><h3 id="spot">Guayabos</h3><p class="dim" data-t="tourt">Guayabos, Saturday, 10 am</p></div></div><p class="note" id="where"></p><div id="map"></div>
 <div class="cal gap"><a class="pill line" id="gcal" target="_blank" rel="noopener" data-t="gcal">Add to Google Calendar</a><a class="pill line" href="party.ics" data-t="ical">Apple or other calendar</a></div></section>
 <section id="featuring"><h2 data-t="feat">Featuring</h2><p class="dim" id="tally" aria-live="polite"></p><div id="guests"></div></section>
 </div></main></div>
@@ -119,16 +119,16 @@ dialog{margin:auto 0 0;border-radius:16px 16px 0 0;width:100%}}
 </form></div></dialog>
 <script>{
 // ---- Edit here ----
-const PARTY={lat:null,lng:null,place:''}; // fill in lat and lng to turn on the map
+let place=null;                           // the address comes from the sheet's Location tab
 const BOOST=false;                        // song.mp3 already has the awful bass; true adds even more
 const PREVIEW=false;
 
-const T={en:{gate:"You've been invited to a private party",party:"Nico's birthday party",quiet:'Open without sound',sample:"Preview with made-up guests. Answers aren't saved.",type:'Private party',title:"Nico's birthday",date:'Saturday, January 9',time:'10 am',cta:"Confirm you're coming",bring:'What to bring',tour:'On tour',mon:'Jan',tourt:'Saturday, 10 am',feat:'Featuring',song:'Dile Que Tú Me Quieres',artist:'Ozuna, with way too much bass',
+const T={en:{gate:"You've been invited to a private party",party:"Nico's birthday party",quiet:'Open without sound',sample:"Preview with made-up guests. Answers aren't saved.",type:'Private party',title:"Nico's birthday",date:'Saturday, January 9',time:'10 am',cta:"Confirm you're coming",bring:'What to bring',tour:'On tour',mon:'Jan',tourt:'Guayabos, Saturday, 10 am',loadP:'Loading the address…',feat:'Featuring',song:'Dile Que Tú Me Quieres',artist:'Ozuna, with way too much bass',
 g0:'Volleyball',g1:'Soccer',g2:'Pool',s0:'Bring clothes to play in',s1:'Bring clothes to play in',s2:'Bring clothes for the water',g3:'Only bring drinks',s3:"That's all, nothing else needed",g4:'No glass bottles',s4:'Cans and plastic are perfect',
 soon:'The exact spot is coming soon. It will show up here, on this same link.',gcal:'Add to Google Calendar',ical:'Apple or other calendar',rsvp:'Are you coming?',yes:"I'm in",no:"Can't make it",id:'ID number',exn:'Their full name',exi:'Their ID number',rm:'Remove this person',add:'Add someone coming with you',priv:'Only the host sees ID numbers and plates.',car:'Are you bringing a car?',car1:'Yes',car0:'No, or riding with someone',plate:'License plate',up:'What are you up for?',drink:'What drinks are you bringing? (optional)',send:'Send my answer',sending:'Sending…',
 tally:(y,n)=>`${y} of ${n} confirmed. Tap your name to answer.`,wait:'Tap to confirm',going:'Going',out:"Can't make it",you:'Tap to change your answer',load:'Loading the guest list…',none:"The guest list isn't up yet. Check back soon.",fail:"The guest list didn't load.",retry:'Try again',days:n=>n>1?`${n} days to go`:n===1?'Tomorrow!':n===0?'Today!':'',
 eName:'Add their full name.',eId:'Check the ID number: 5 to 25 letters or numbers.',eCar:'Tell us if you are bringing a car.',ePlate:'Add your license plate.',eNet:"That didn't go through. Your answers are still here, so try again in a moment.",eTaken:'Someone already answered for this name from another phone. Message the host to reset it.',eList:"This name isn't on the guest list anymore. Message the host.",play:'Play',pause:'Stop',close:'Close',ev:"Nico's birthday party",evd:'Only bring drinks (no glass bottles) and clothes for volleyball, soccer and pool.'},
-es:{gate:'Te invitaron a una fiesta privada',party:'El cumple de Nico',quiet:'Abrir sin sonido',sample:'Vista previa con invitados inventados. Las respuestas no se guardan.',type:'Fiesta privada',title:'El cumple de Nico',date:'Sábado 9 de enero',time:'10 a. m.',cta:'Confirmá que venís',bring:'Qué traer',tour:'De gira',mon:'Ene',tourt:'Sábado, 10 a. m.',feat:'Con la participación de',song:'Dile Que Tú Me Quieres',artist:'Ozuna, con demasiado bajo',
+es:{gate:'Te invitaron a una fiesta privada',party:'El cumple de Nico',quiet:'Abrir sin sonido',sample:'Vista previa con invitados inventados. Las respuestas no se guardan.',type:'Fiesta privada',title:'El cumple de Nico',date:'Sábado 9 de enero',time:'10 a. m.',cta:'Confirmá que venís',bring:'Qué traer',tour:'De gira',mon:'Ene',tourt:'Guayabos, sábado, 10 a. m.',loadP:'Cargando la dirección…',feat:'Con la participación de',song:'Dile Que Tú Me Quieres',artist:'Ozuna, con demasiado bajo',
 g0:'Voleibol',g1:'Fútbol',g2:'Piscina',s0:'Traé ropa para jugar',s1:'Traé ropa para jugar',s2:'Traé ropa para el agua',g3:'Solo traé bebidas',s3:'Eso es todo, nada más',g4:'Sin botellas de vidrio',s4:'Latas y plástico, perfecto',
 soon:'El punto exacto viene pronto. Va a aparecer aquí, en este mismo enlace.',gcal:'Agregar a Google Calendar',ical:'Apple u otro calendario',rsvp:'¿Venís?',yes:'¡Ahí estaré!',no:'No puedo ir',id:'Número de cédula',exn:'Su nombre completo',exi:'Su número de cédula',rm:'Quitar a esta persona',add:'Agregar a alguien que viene con vos',priv:'Solo quien organiza ve las cédulas y placas.',car:'¿Traés carro?',car1:'Sí',car0:'No, o voy con alguien',plate:'Número de placa',up:'¿A qué te apuntás?',drink:'¿Qué bebidas traés? (opcional)',send:'Enviar respuesta',sending:'Enviando…',
 tally:(y,n)=>`${y} de ${n} confirmados. Tocá tu nombre para responder.`,wait:'Tocá para confirmar',going:'Va',out:'No puede ir',you:'Tocá para cambiar tu respuesta',load:'Cargando la lista…',none:'La lista de invitados viene pronto.',fail:'No se pudo cargar la lista.',retry:'Intentar de nuevo',days:n=>n>1?`Faltan ${n} días`:n===1?'¡Es mañana!':n===0?'¡Es hoy!':'',
@@ -169,9 +169,9 @@ const draw=()=>{const box=$('guests');box.textContent='';
  $('tally').textContent=t.tally(guests.filter(g=>g.answer==='yes').length,guests.length);
  guests.forEach((g,i)=>{const b=el('button','g '+g.answer),a=el('span','av',g.name.split(' ').map(w=>[...w][0]).slice(0,2).join('').toUpperCase()),n=el('span');b.type='button';a.style.background=HUES[i%7];a.setAttribute('aria-hidden','true');
   const s=g.answer==='yes'?t.going:g.answer==='no'?t.out:t.wait;n.append(el('b','',g.name),el('small','',s+(g.answer&&mine[g.name]?'. '+t.you:'')));b.append(a,n);b.insertAdjacentHTML('beforeend',`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${g.answer==='yes'?OK:g.answer==='no'?NO:PLUS}</svg>`);b.onclick=()=>openFor(g);box.append(b)})};
-const load=async()=>{failed=false;guests=null;draw();
+const load=async()=>{failed=false;guests=null;draw();drawPlace();
  if(PREVIEW)guests=[['Ana Mora','yes',0],['Luis Vargas','',1],['Sofi Rojas','yes',0],['Diego Solano','',0],['Mari Chaves','no',0],['Kevin Araya','',0]].map(([name,answer,extra])=>({name,answer,extra}));
- else try{const r=await fetch('/api/rsvp'),d=await r.json();if(!d.ok)throw 0;guests=d.guests}catch{failed=true}draw()};
+ else try{const r=await fetch('/api/rsvp'),d=await r.json();if(!d.ok)throw 0;guests=d.guests;place=d.place||null}catch{failed=true}draw();drawPlace()};
 
 // answer form
 let cur=null,ex=[];
@@ -202,10 +202,10 @@ $('form').onsubmit=async e=>{e.preventDefault();err('');const g=cur,coming=$('ye
 const setLang=()=>{t=T[lang];document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
  $('lang').textContent=lang==='en'?'Español':'English';$('lang').lang=lang==='en'?'es':'en';$('enter').setAttribute('aria-label',t.play);$('x').setAttribute('aria-label',t.close);
  const now=new Date();$('count').textContent=t.days(Math.round((new Date(2027,0,9)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5));
- const has=PARTY.lat!=null&&PARTY.lng!=null,q=PARTY.lat+','+PARTY.lng;$('where').textContent=has?PARTY.place:t.soon;
- $('map').innerHTML=has?`<iframe title="Map" loading="lazy" src="https://www.google.com/maps?q=${q}&z=16&output=embed"></iframe><a class="pill" target="_blank" rel="noopener" href="https://waze.com/ul?ll=${q}&navigate=yes">Waze</a><a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Google Maps</a>`:'';
- $('gcal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:t.ev,dates:'20270109T100000/20270109T100000',details:t.evd,location:has?q:'Guayabos'});
- tracks();face();draw()};
+ drawPlace();tracks();face();draw()};
+const drawPlace=()=>{const has=!!place,q=has?Number(place.lat)+','+Number(place.lng):'';$('spot').textContent=has&&place.name||'Guayabos';$('where').textContent=has?place.note:guests?t.soon:failed?'':t.loadP;$('where').hidden=!$('where').textContent;
+ $('map').innerHTML=has?`${PREVIEW?'':`<iframe title="Map" loading="lazy" src="https://www.google.com/maps?q=${q}&z=16&output=embed"></iframe>`}<a class="pill" target="_blank" rel="noopener" href="https://waze.com/ul?ll=${q}&navigate=yes">Waze</a><a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Google Maps</a>`:'';
+ $('gcal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:t.ev,dates:'20270109T100000/20270109T100000',details:t.evd,location:has?[place.name,q].filter(Boolean).join(', '):'Guayabos'})};
 $('lang').onclick=()=>{lang=lang==='en'?'es':'en';store.set('lang',lang);setLang()};
 $('sample').hidden=!PREVIEW;setLang();load();
 }</script></body></html>

@@ -20,7 +20,16 @@ function guestList() {
     .map(g => ({ name: g.name, extra: g.extra, answer: answers[g.name] === 'Coming' ? 'yes' : answers[g.name] === 'Not coming' ? 'no' : '' }));
 }
 
-function doGet() { return reply({ ok: true, guests: guestList() }); }
+// The address lives in the Location tab, so it stays out of the public code.
+function place() {
+  const sheet = tab('Location');
+  if (!sheet) return null;
+  const v = sheet.getRange(1, 2, 4, 1).getValues().map(r => r[0]);
+  if (v[1] === '' || v[2] === '' || !isFinite(v[1]) || !isFinite(v[2])) return null;
+  return { name: clean(v[0], 120), lat: Number(v[1]), lng: Number(v[2]), note: clean(v[3], 200) };
+}
+
+function doGet() { return reply({ ok: true, guests: guestList(), place: place() }); }
 
 function doPost(e) {
   let d;

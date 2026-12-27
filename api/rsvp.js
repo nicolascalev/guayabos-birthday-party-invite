@@ -14,7 +14,7 @@ async function ask(init) {
   }
 }
 
-// The guest list: names and answers only.
+// The guest list (names and answers only) and the party's location.
 export async function GET() {
   const res = await ask({});
   if (res.ok) res.headers.set('Cache-Control', 'public, s-maxage=10, stale-while-revalidate=60');
