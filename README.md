@@ -3,7 +3,7 @@
 A birthday invite in English and Spanish that looks like a music playlist, with a guest list and RSVPs kept in a private Google Sheet.
 
 - `public/index.html`: the invite. Set `lat`, `lng` and `place` in `PARTY` to turn on the map.
-- `public/cover.webp` and `public/song.mp3`: the album cover and the sound. Replace either file, keeping its name. `BOOST` in `index.html` adds the extra bass.
+- `public/cover.webp` and `public/song.mp3`: the album cover and the sound. Replace either file, keeping its name. The bass boost is already in the file; `BOOST` in `index.html` adds more.
 - `api/rsvp.js`: Vercel function that reads the guest list and passes each RSVP to the sheet.
 - `google-sheet/Code.gs`: paste into the sheet under Extensions > Apps Script, then deploy as a web app (Execute as: Me, Who has access: Anyone).
 
