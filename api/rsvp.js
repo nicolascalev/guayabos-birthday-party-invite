@@ -1,15 +1,28 @@
-// Passes RSVPs from the page to the Google Sheet's Apps Script web app.
+// Connects the page to the Google Sheet's Apps Script web app.
 // Set APPS_SCRIPT_URL in the Vercel project's environment variables.
-export async function POST(request) {
+const fail = (error, status) => Response.json({ ok: false, error }, { status });
+
+async function ask(init) {
   const url = process.env.APPS_SCRIPT_URL;
-  if (!url) return Response.json({ ok: false, error: 'not_connected' }, { status: 503 });
-  const body = await request.text();
-  if (body.length > 10000) return Response.json({ ok: false, error: 'too_big' }, { status: 413 });
+  if (!url) return fail('not_connected', 503);
   try {
-    const r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body, signal: AbortSignal.timeout(25000) });
+    const r = await fetch(url, { ...init, signal: AbortSignal.timeout(25000) });
     const out = JSON.parse(await r.text());
     return Response.json(out, { status: out.ok ? 200 : 400 });
   } catch {
-    return Response.json({ ok: false, error: 'sheet_unreachable' }, { status: 502 });
+    return fail('sheet_unreachable', 502);
   }
+}
+
+// The guest list: names and answers only.
+export async function GET() {
+  const res = await ask({});
+  if (res.ok) res.headers.set('Cache-Control', 'public, s-maxage=10, stale-while-revalidate=60');
+  return res;
+}
+
+export async function POST(request) {
+  const body = await request.text();
+  if (body.length > 10000) return fail('too_big', 413);
+  return ask({ method: 'POST', headers: { 'Content-Type': 'text/plain' }, body });
 }

@@ -1,210 +1,209 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Birthday in Guayabos</title>
-<meta name="claude:search" content="A birthday party invitation for Saturday, January 9 at 11 am in Guayabos. Guests read what to bring and RSVP with names, ID numbers and a license plate. It looks like a volleyball court, a soccer field and a pool seen from above, with a ball to keep in the air. English and Spanish.">
-<meta name="description" content="Saturday, January 9, 11 am. Volleyball, soccer and pool. Tap to RSVP.">
+<meta name="claude:search" content="A birthday party invitation styled like a dark music streaming playlist, for Saturday, January 9 at 10 am in Guayabos. Guests press play, read what to bring as a track list, see the guest list and tap their name to RSVP. English and Spanish.">
+<meta name="description" content="Saturday, January 9, 10 am. Volleyball, soccer and pool. Press play.">
 <meta property="og:title" content="It's my birthday. You're invited!">
-<meta property="og:description" content="Saturday, January 9, 11 am, Guayabos. Tap to RSVP.">
+<meta property="og:description" content="Saturday, January 9, 10 am, Guayabos. Press play.">
 <!--OG-->
 <style>
-@font-face{font-family:Anybody;src:url(anybody.woff2) format("woff2");font-weight:100 900;font-stretch:50% 150%;font-display:swap}
-:root{color-scheme:light;--guava:#e8425f;--guava2:#d63351;--ink:#2a0711;--grass:#2f9e4f;--grass2:#288c45;--deep:#06331a;--pool:#12b5cf;--navy:#04303f;--sun:#ffd23f}
+@font-face{font-family:Figtree;src:url(figtree.woff2) format("woff2");font-weight:300 900;font-display:swap}
+:root{color-scheme:dark;--bg:#121212;--card:#1f1f1f;--hi:#2a2a2a;--ink:#fff;--dim:#b3b3b3;--go:#1ed760;--top:#c22f4c;--l:max(16px,env(safe-area-inset-left));--r:max(16px,env(safe-area-inset-right))}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--pool);color:var(--ink);font:500 17px/1.5 Anybody,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.big{font-stretch:150%;font-weight:900;line-height:1;margin:0;text-wrap:balance}
-a{color:inherit}
-button,input{font:inherit;color:inherit}
-:focus-visible{outline:4px solid var(--sun);outline-offset:3px}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Figtree,system-ui,sans-serif;overflow-x:clip;padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+h1,h2,h3,p{margin:0}h1,h2{font-weight:900;letter-spacing:-.03em;line-height:1.02}
+button,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
 [hidden]{display:none!important}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 24px;border:0;border-radius:999px;background:var(--ink);color:#fff;font-weight:800;font-stretch:115%;text-decoration:none;cursor:pointer}
-.btn:active{transform:translateY(2px)}
-
-/* volleyball court */
-#court{position:relative;min-height:100svh;background:var(--guava2);padding:clamp(14px,2.5vw,32px);display:grid;overflow:hidden}
-.lines{position:relative;border:6px solid #fff;background:var(--guava);display:grid;grid-template-columns:1fr 1fr}
-.half{padding:clamp(20px,4vw,56px);display:flex;flex-direction:column;justify-content:center;position:relative}
-.half+.half{align-items:center}
-.net{position:absolute;left:50%;top:-22px;bottom:-22px;width:14px;margin-left:-7px;background:repeating-linear-gradient(0deg,#fff 0 3px,#0000 3px 10px),var(--ink);box-shadow:14px 12px 0 #0002}
-h1{color:#fff;line-height:1.08;font-size:clamp(36px,5.2vw,82px)}
-.when{color:#fff;font-size:clamp(20px,2vw,30px);font-weight:800;line-height:1.25;margin:22px 0 26px}
-.when span{display:block}
-#lang{position:absolute;right:clamp(28px,4vw,52px);top:clamp(28px,4vw,52px);z-index:3;min-height:44px;padding:6px 18px;background:#fff;color:var(--ink)}
-#ball{position:relative;width:min(34vw,52svh);aspect-ratio:1;border:0;padding:0;background:none;border-radius:50%;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
-#ball i{position:absolute;inset:0;border-radius:50%;background:#2a071155;transform:translate(9%,11%)}
-#ball svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
-#score{position:absolute;bottom:clamp(14px,3vw,36px);left:12px;right:12px;margin:0;color:#fff;font-weight:800;text-align:center}
-#score span{background:var(--guava);padding:4px 14px;border-radius:99px}
-
-/* soccer field */
-#field{position:relative;background:repeating-linear-gradient(90deg,var(--grass) 0 12.5%,var(--grass2) 12.5% 25%);color:#fff;padding:clamp(56px,8vw,110px) max(6vw,24px);overflow:hidden}
-#field::before{content:"";position:absolute;width:min(70vw,620px);aspect-ratio:1;border:6px solid #fff;opacity:.32;border-radius:50%;left:50%;top:0;transform:translate(-50%,-50%)}
-#field::after{content:"";position:absolute;inset:0 0 auto;height:6px;background:#fff}
-.in{position:relative;max-width:1160px;margin:auto}
-#field h2,#pool h2{font-size:clamp(30px,4vw,52px)}
-.kit{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,3vw,40px);list-style:none;margin:36px 0 clamp(48px,7vw,88px);padding:0;text-align:center;font-weight:800;font-size:clamp(15px,1.8vw,22px)}
-.kit svg{width:min(100%,190px);display:block;margin:0 auto 14px;overflow:visible}
-.two{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(36px,6vw,88px);align-items:start}
-.big{font-size:clamp(32px,4.6vw,60px)}
-.two p{margin:16px 0 0;font-size:19px;font-weight:600;max-width:32ch}
-.maps{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
-.maps iframe{width:100%;height:260px;border:6px solid #fff}
-#field .btn{background:#fff;color:var(--deep)}
-
-/* pool */
-#pool{background:var(--pool) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='110'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.27' stroke-width='5' stroke-linecap='round'%3E%3Cpath d='M0 25Q20 5 42 24T84 22T126 28T160 25M42 24Q36 52 58 72T62 110M126 28Q138 56 112 78T62 110M0 80Q26 62 58 72T112 78T160 80M62 0Q70 12 84 22'/%3E%3C/g%3E%3C/svg%3E");border-top:26px solid #f3ead9;box-shadow:inset 0 14px 0 #0a7f9a;padding:clamp(56px,7vw,96px) max(4vw,16px) 40px;color:var(--navy)}
-.mat{max-width:680px;margin:auto;background:#fff;border-radius:28px;padding:clamp(24px,5vw,48px);box-shadow:16px 20px 0 #04303f38}
-fieldset{border:0;padding:0;margin:28px 0 0}
-legend,label.f{font-weight:800;padding:0;display:block;margin-bottom:8px}
-input[type=text]{width:100%;min-height:52px;border:3px solid var(--navy);border-radius:14px;padding:8px 14px;background:#fff;font-size:17px}
-input[aria-invalid=true]{border-color:#c4153a;background:#fff0f2}
-#pool :focus-visible{outline-color:var(--guava)}
-.opts{display:flex;flex-wrap:wrap;gap:10px}
-.opts label{position:relative;flex:1 1 130px;cursor:pointer}
-.opts input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
-.opts span{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:8px 14px;border:3px solid var(--navy);border-radius:14px;font-weight:700}
-.opts input:checked+span{background:var(--navy);color:#fff}
-.opts input:focus-visible+span{outline:4px solid var(--guava);outline-offset:3px}
-.person{display:grid;grid-template-columns:1.3fr 1fr;gap:12px;margin-bottom:18px;padding:0}
-.rm{grid-column:1/-1;justify-self:start}
-.link{background:none;border:0;padding:8px 0;min-height:44px;font-weight:800;text-decoration:underline;text-underline-offset:4px;cursor:pointer;text-align:left}
-small{display:block;font-size:15px;line-height:1.4;margin-top:8px}
-.gap{margin-top:28px}
-#err{color:#b01033;font-weight:800;margin:20px 0 0}
-#send{width:100%;margin-top:24px;background:var(--guava2);font-size:19px;min-height:60px}
-#send[disabled]{opacity:.65;cursor:wait}
+svg.i{width:24px;height:24px;display:block;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:8px 28px;border-radius:99px;border:0;background:#fff;color:#000;font-weight:700;text-decoration:none}
+.pill.go,.play{background:var(--go);color:#000}
+.pill.line{background:none;color:#fff;box-shadow:inset 0 0 0 1px #878787}
+.pill:active,.play:active{transform:scale(.97)}
+.play{width:56px;height:56px;border-radius:50%;border:0;display:grid;place-items:center;flex:none;padding:0}
+.play svg,#pp svg{width:26px;height:26px;fill:currentColor;display:block}
+.dim{color:var(--dim)}
+#gate{position:fixed;inset:0;z-index:9;background:linear-gradient(var(--top),#3a121b 55%,var(--bg));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px}
+#gate img{width:min(68vw,42svh);aspect-ratio:1;object-fit:cover;border-radius:8px;box-shadow:0 16px 50px #0009}
+#gate h2{font-size:32px}#gate .play{width:80px;height:80px}#gate .play svg{width:38px;height:38px}
+.txt{background:none;border:0;min-height:44px;padding:8px 12px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+#sample{background:#fff;color:#000;text-align:center;padding:8px 16px;font-weight:700;font-size:14px}
+header{background:linear-gradient(var(--top),#5b1a28 70%,var(--bg));padding:20px var(--r) 28px var(--l)}
+.in{max-width:1080px;margin:auto}
+#lang{display:block;margin:0 0 12px auto;min-height:44px;padding:6px 18px;border:0;border-radius:99px;background:#0006;font-weight:700}
+.hero{display:flex;align-items:flex-end;gap:28px}
+.hero img{width:clamp(190px,27vw,270px);aspect-ratio:1;object-fit:cover;border-radius:6px;box-shadow:0 10px 44px #0009;flex:none}
+h1{font-size:clamp(46px,9vw,104px);margin:6px 0 16px}
+.meta b{font-weight:700}
+.act{display:flex;align-items:center;gap:18px;margin-top:26px}
+main{padding:0 var(--r) 0 var(--l)}
+section{margin-top:44px}section:first-child{margin-top:8px}
+section h2{font-size:26px;letter-spacing:-.02em;margin-bottom:14px}
+ol,ul{list-style:none;margin:0;padding:0}
+.t{display:grid;grid-template-columns:22px 52px 1fr auto;gap:14px;align-items:center;padding:8px;border-radius:6px}
+.t:hover{background:var(--hi)}
+.t>span:first-child{color:var(--dim);text-align:center;font-variant-numeric:tabular-nums}
+.tile{width:52px;height:52px;border-radius:4px;display:grid;place-items:center;color:#fff}
+.tile svg{width:30px;height:30px}
+.t h3,.g b{font-size:17px;font-weight:600;line-height:1.3;display:block}
+.t p{color:var(--dim);font-size:15px}
+.t .ck{color:var(--go)}
+.tour{display:flex;gap:18px;align-items:center;background:var(--card);border-radius:8px;padding:18px}
+.day{background:var(--hi);border-radius:8px;width:72px;text-align:center;padding:10px 0;font-weight:700;flex:none;line-height:1.1}.day b{display:block;font-size:32px;font-weight:900}
+.tour h3{font-size:20px}
+#map{display:flex;flex-wrap:wrap;gap:10px}#map:not(:empty){margin-top:12px}#map iframe{width:100%;height:260px;border:0;border-radius:8px}
+#guests{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:4px 16px;margin-top:14px}
+.g{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:8px;border:0;border-radius:6px;background:none;text-align:left}
+.g:hover{background:var(--hi)}
+.av{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;font-weight:800;color:#000;flex:none}
+.g>span:nth-child(2){flex:1;overflow-wrap:anywhere}.g small{color:var(--dim);font-size:15px}
+.g.yes small,.g.yes>svg{color:var(--go)}.g>svg{color:var(--dim)}
+.cal{display:flex;flex-wrap:wrap;gap:12px}
+#bar{position:fixed;z-index:5;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));background:#53202c;border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:12px;max-width:1080px;margin:auto;overflow:hidden}
+#bar img{width:44px;height:44px;border-radius:4px;object-fit:cover}#bar div{flex:1;line-height:1.3}
+#bar b,#bar span{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bar b{font-weight:700}#bar span{color:#e3c6cc}
+#pp{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+#prog{position:absolute;left:10px;right:10px;bottom:0;height:3px;background:#fff;transform-origin:left;transform:scaleX(0)}
+dialog{border:0;padding:0;background:var(--card);color:#fff;width:min(100%,520px);max-width:none;max-height:92dvh;border-radius:16px;margin:auto}
+dialog::backdrop{background:#000b}
+.box{padding:22px 20px calc(24px + env(safe-area-inset-bottom))}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px}.top h2{font-size:28px;overflow-wrap:anywhere}
+#x{width:44px;height:44px;border:0;border-radius:50%;background:var(--hi);display:grid;place-items:center;flex:none;padding:0}
+fieldset{border:0;padding:0;margin:22px 0 0}legend,label.f{font-weight:700;display:block;padding:0;margin-bottom:8px}
+input[type=text]{width:100%;min-height:50px;border:1px solid #878787;border-radius:4px;background:#121212;padding:8px 14px}
+input[aria-invalid=true]{border-color:#ff7b8d}
+.opts{display:flex;flex-wrap:wrap;gap:8px}.opts label{position:relative;cursor:pointer}
+.opts input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}
+.opts span{display:flex;align-items:center;min-height:44px;padding:8px 18px;border-radius:99px;background:var(--hi);font-weight:600}
+.opts input:checked+span{background:var(--go);color:#000}.opts input:focus-visible+span{outline:3px solid #fff;outline-offset:2px}
+.gap{margin-top:20px}.ex{border-top:1px solid #444;margin-top:20px;padding-top:4px}.ex .f{margin-top:14px}
+.note{color:var(--dim);font-size:15px;margin-top:10px}
+#err{color:#ff9aa8;font-weight:700;margin-top:18px}
+#send{width:100%;margin-top:20px;min-height:54px}#send[disabled]{opacity:.6}
 .hp{position:absolute;left:-9999px}
-#done .btn{background:var(--navy)}
-#done .maps{margin:26px 0 12px}
-footer{text-align:center;font-weight:700;padding:40px 0 10px}
-#sample{background:var(--sun);color:var(--ink);text-align:center;padding:10px 16px;font-weight:700;font-size:15px}
-
-@media(max-width:720px){
-.lines{grid-template-columns:none;grid-template-rows:auto 1fr}
-.half{padding:26px 18px 30px;justify-content:flex-start}.half+.half{justify-content:center;padding:44px 12px 62px}
-h1{font-size:clamp(32px,10.4vw,50px);padding-right:0;margin-top:58px}
-#lang{right:34px;top:34px}
-.net{left:-20px;right:-20px;top:-7px;bottom:auto;width:auto;height:14px;margin:0;background:repeating-linear-gradient(90deg,#fff 0 3px,#0000 3px 10px),var(--ink)}
-#ball{width:min(60vw,36svh)}
-.two,.person{grid-template-columns:minmax(0,1fr)}
-#field{background:repeating-linear-gradient(0deg,var(--grass) 0 90px,var(--grass2) 90px 180px)}
-}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:640px){.hero{flex-direction:column;align-items:flex-start;gap:20px}.hero img{align-self:center;width:min(62vw,270px)}h1{font-size:clamp(46px,15vw,68px)}
+dialog{margin:auto 0 0;border-radius:16px 16px 0 0;width:100%}}
 </style></head><body>
-<div id="sample" hidden data-t="sample">Preview: answers aren't saved yet.</div>
-<header id="court"><button id="lang" class="btn" type="button">Español</button>
-<div class="lines">
-<div class="half"><h1 data-t="title">It's my birthday and you're invited</h1>
-<p class="when"><span data-t="date">Saturday, January 9</span><span data-t="time">11 am, Guayabos</span><span id="count"></span></p>
-<div><a class="btn" href="#pool" data-t="cta">Are you coming?</a></div></div>
-<div class="half"><i class="net"></i><button id="ball" type="button" aria-label="Ball"><i></i><svg viewBox="-100 -100 200 200" aria-hidden="true"></svg></button>
-<p id="score"><span></span></p></div></div></header>
+<div id="gate"><img src="cover.webp" alt=""><h2 data-t="gate">You've been added to a private party</h2><button class="play" id="enter" type="button"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg></button><button class="txt" id="quiet" type="button" data-t="quiet">Open without sound</button></div>
+<div id="page">
+<div id="sample" hidden data-t="sample">Preview with made-up guests. Answers aren't saved.</div>
+<header><div class="in"><button id="lang" type="button">Español</button>
+<div class="hero"><img src="cover.webp" alt=""><div><p data-t="type">Private party</p><h1 data-t="title">My birthday</h1>
+<p class="meta"><b data-t="date">Saturday, January 9</b>, <b data-t="time">10 am</b>, <b>Guayabos</b><br><span id="count"></span></p></div></div>
+<div class="act"><button class="play" id="play" type="button"></button><a class="pill" href="#featuring" data-t="cta">Confirm you're coming</a></div>
+</div></header>
+<main><div class="in">
+<section><h2 data-t="bring">What to bring</h2><ol id="tracks"></ol></section>
+<section><h2 data-t="tour">On tour</h2><div class="tour"><div class="day"><span data-t="mon">Jan</span><b>9</b></div><div><h3>Guayabos</h3><p class="dim" data-t="tourt">Saturday, 10 am</p></div></div><p class="note" id="where"></p><div id="map"></div>
+<div class="cal gap"><a class="pill line" id="gcal" target="_blank" rel="noopener" data-t="gcal">Add to Google Calendar</a><a class="pill line" href="party.ics" data-t="ical">Apple or other calendar</a></div></section>
+<section id="featuring"><h2 data-t="feat">Featuring</h2><p class="dim" id="tally" aria-live="polite"></p><div id="guests"></div></section>
+</div></main></div>
+<div id="bar"><img src="cover.webp" alt=""><div><b data-t="song">Birthday anthem</b><span data-t="artist">Way too much bass</span></div><button id="pp" type="button"></button><i id="prog"></i></div>
+<audio id="song" src="song.mp3" preload="auto"></audio>
 
-<main>
-<section id="field"><div class="in">
-<h2 data-t="kit">Bring clothes for all three</h2>
-<ul class="kit"><li><svg id="k0" viewBox="-100 -100 200 200" aria-hidden="true"></svg><span data-t="g0">Volleyball</span></li><li><svg id="k1" viewBox="-100 -100 200 200" aria-hidden="true"></svg><span data-t="g1">Soccer</span></li><li><svg id="k2" viewBox="-100 -100 200 200" aria-hidden="true"></svg><span data-t="g2">Pool</span></li></ul>
-<div class="two"><div><h2 class="big" data-t="drinks">Only bring drinks</h2><p data-t="glass">No glass bottles, please. Cans and plastic are perfect.</p></div>
-<div><h2 class="big">Guayabos</h2><p id="where"></p><div class="maps" id="map"></div></div></div>
-</div></section>
-
-<section id="pool"><div class="mat">
+<dialog id="dlg" aria-labelledby="who"><div class="box"><div class="top"><h2 id="who"></h2><button id="x" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
 <form id="form" novalidate>
-<h2 data-t="rsvp">Are you coming?</h2>
-<fieldset><legend class="hp" data-t="rsvp">Are you coming?</legend><div class="opts"><label><input type="radio" name="coming" id="yes" value="yes" checked><span data-t="yes">I'm in</span></label><label><input type="radio" name="coming" id="no" value="no"><span data-t="no">Can't make it</span></label></div></fieldset>
-<div class="gap" id="people"></div>
-<div id="extra">
-<button class="link" type="button" id="add" data-t="add">Add someone coming with you</button>
-<small data-t="priv">Only the host sees ID numbers and plates.</small>
-<fieldset><legend data-t="car">Are you bringing a car?</legend><div class="opts"><label><input type="radio" name="car" id="car1" value="1"><span data-t="car1">Yes</span></label><label><input type="radio" name="car" id="car0" value="0"><span data-t="car0">No, or riding with someone</span></label></div></fieldset>
+<fieldset><legend data-t="rsvp">Are you coming?</legend><div class="opts"><label><input type="radio" name="coming" id="yes" checked><span data-t="yes">I'm in</span></label><label><input type="radio" name="coming" id="no"><span data-t="no">Can't make it</span></label></div></fieldset>
+<div id="more">
+<div class="gap"><label class="f" for="id0" data-t="id">ID number</label><input type="text" id="id0" maxlength="25" autocomplete="off"></div>
+<div id="extra"></div><button class="txt" id="add" type="button" data-t="add">Add someone coming with you</button>
+<p class="note" data-t="priv">Only the host sees ID numbers and plates.</p>
+<fieldset><legend data-t="car">Are you bringing a car?</legend><div class="opts"><label><input type="radio" name="car" id="car1"><span data-t="car1">Yes</span></label><label><input type="radio" name="car" id="car0"><span data-t="car0">No, or riding with someone</span></label></div></fieldset>
 <div class="gap" id="platebox" hidden><label class="f" for="plate" data-t="plate">License plate</label><input type="text" id="plate" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false"></div>
-<fieldset><legend data-t="play">What are you up for?</legend><div class="opts"><label><input type="checkbox" name="game" id="gm0" value="Volleyball"><span data-t="g0">Volleyball</span></label><label><input type="checkbox" name="game" id="gm1" value="Soccer"><span data-t="g1">Soccer</span></label><label><input type="checkbox" name="game" id="gm2" value="Pool"><span data-t="g2">Pool</span></label></div></fieldset>
+<fieldset><legend data-t="up">What are you up for?</legend><div class="opts"><label><input type="checkbox" name="game" id="gm0" value="Volleyball"><span data-t="g0">Volleyball</span></label><label><input type="checkbox" name="game" id="gm1" value="Soccer"><span data-t="g1">Soccer</span></label><label><input type="checkbox" name="game" id="gm2" value="Pool"><span data-t="g2">Pool</span></label></div></fieldset>
 <div class="gap"><label class="f" for="drink" data-t="drink">What drinks are you bringing? (optional)</label><input type="text" id="drink" maxlength="120" autocomplete="off"></div>
 </div>
 <div class="hp" aria-hidden="true"><label>Website<input type="text" id="website" tabindex="-1" autocomplete="off"></label></div>
-<p id="err" role="alert" hidden></p>
-<button class="btn" id="send" data-t="send">Send my answer</button>
-</form>
-<div id="done" hidden tabindex="-1"><h2 id="dh"></h2><p id="dp"></p>
-<div class="maps" id="cal"><a class="btn" id="gcal" target="_blank" rel="noopener" data-t="gcal">Add to Google Calendar</a><a class="btn" href="party.ics" data-t="ical">Apple or other calendar</a></div>
-<button class="link" type="button" id="edit" data-t="edit">Change my answer</button></div>
-</div><footer data-t="foot">See you by the pool.</footer></section>
-</main>
+<p id="err" role="alert" hidden></p><button class="pill go" id="send" data-t="send">Send my answer</button>
+</form></div></dialog>
 <script>{
-// ---- Edit here. Fill in lat and lng to turn on the map. ----
-const PARTY={lat:null,lng:null,place:''};
+// ---- Edit here ----
+const PARTY={lat:null,lng:null,place:''}; // fill in lat and lng to turn on the map
+const BOOST=true;                         // extra awful bass on top of song.mp3
 const PREVIEW=false;
 
-const T={en:{sample:"Preview: answers aren't saved yet.",title:"It's my birthday and you're invited",date:'Saturday, January 9',time:'11 am, Guayabos',cta:'Are you coming?',kit:'Bring clothes for all three',g0:'Volleyball',g1:'Soccer',g2:'Pool',drinks:'Only bring drinks',glass:'No glass bottles, please. Cans and plastic are perfect.',rsvp:'Are you coming?',yes:"I'm in",no:"Can't make it",add:'Add someone coming with you',priv:'Only the host sees ID numbers and plates.',car:'Are you bringing a car?',car1:'Yes',car0:'No, or riding with someone',plate:'License plate',play:'What are you up for?',drink:'What drinks are you bringing? (optional)',send:'Send my answer',gcal:'Add to Google Calendar',ical:'Apple or other calendar',edit:'Change my answer',foot:'See you by the pool.',
-name:'Your name',id:'ID number',name2:'Their name',id2:'Their ID number',rm:'Remove this person',soon:'The exact spot is coming soon. It will show up here, on this same link.',tap:'Tap the ball. Keep it up!',up:(n,b)=>`${n} in a row. Best: ${b}`,days:n=>n>1?`${n} days to go`:n===1?'Tomorrow!':n===0?'Today!':'',sending:'Sending…',eName:'Add a full name for each person.',eId:'Check the ID number: 5 to 25 letters or numbers.',eCar:'Tell us if you are bringing a car.',ePlate:'Add your license plate.',eNet:"That didn't go through. Your answers are still here, so try again in a moment.",inH:n=>n>1?`You're in, all ${n} of you`:"You're in",inP:'Saturday, January 9, 11 am. Bring drinks, no glass, and clothes for volleyball, soccer and pool.',outH:"We'll miss you",outP:'If plans change, you can update your answer here.',ball:'Ball: tap to keep it in the air',ev:'Birthday party',evd:'Bring drinks (no glass bottles) and clothes for volleyball, soccer and pool.'},
-es:{sample:'Vista previa: las respuestas todavía no se guardan.',title:'Es mi cumple y te quiero ahí',date:'Sábado 9 de enero',time:'11 a. m., Guayabos',cta:'¿Venís?',kit:'Traé ropa para los tres',g0:'Voleibol',g1:'Fútbol',g2:'Piscina',drinks:'Solo traé bebidas',glass:'Sin botellas de vidrio, por favor. Latas y plástico, perfecto.',rsvp:'¿Venís?',yes:'¡Ahí estaré!',no:'No puedo ir',add:'Agregar a alguien que viene con vos',priv:'Solo quien organiza ve las cédulas y placas.',car:'¿Traés carro?',car1:'Sí',car0:'No, o voy con alguien',plate:'Número de placa',play:'¿A qué te apuntás?',drink:'¿Qué bebidas traés? (opcional)',send:'Enviar respuesta',gcal:'Agregar a Google Calendar',ical:'Apple u otro calendario',edit:'Cambiar mi respuesta',foot:'Nos vemos en la piscina.',
-name:'Tu nombre',id:'Número de cédula',name2:'Su nombre',id2:'Su número de cédula',rm:'Quitar a esta persona',soon:'El punto exacto viene pronto. Va a aparecer aquí, en este mismo enlace.',tap:'Tocá la bola. ¡Que no caiga!',up:(n,b)=>`${n} seguidas. Récord: ${b}`,days:n=>n>1?`Faltan ${n} días`:n===1?'¡Es mañana!':n===0?'¡Es hoy!':'',sending:'Enviando…',eName:'Agregá el nombre completo de cada persona.',eId:'Revisá la cédula: de 5 a 25 letras o números.',eCar:'Contanos si traés carro.',ePlate:'Agregá tu número de placa.',eNet:'No se pudo enviar. Tus respuestas siguen aquí, intentá de nuevo en un momento.',inH:n=>n>1?`¡Listo, vienen ${n}!`:'¡Listo, venís!',inP:'Sábado 9 de enero, 11 a. m. Traé bebidas, sin vidrio, y ropa para voleibol, fútbol y piscina.',outH:'Nos vas a hacer falta',outP:'Si cambian los planes, podés actualizar tu respuesta aquí.',ball:'Bola: tocá para que no caiga',ev:'Fiesta de cumpleaños',evd:'Traer bebidas (sin botellas de vidrio) y ropa para voleibol, fútbol y piscina.'}};
-const $=i=>document.getElementById(i);
+const T={en:{gate:"You've been added to a private party",quiet:'Open without sound',sample:"Preview with made-up guests. Answers aren't saved.",type:'Private party',title:'My birthday',date:'Saturday, January 9',time:'10 am',cta:"Confirm you're coming",bring:'What to bring',tour:'On tour',mon:'Jan',tourt:'Saturday, 10 am',feat:'Featuring',song:'Birthday anthem',artist:'Way too much bass',
+g0:'Volleyball',g1:'Soccer',g2:'Pool',s0:'Bring clothes to play in',s1:'Bring clothes to play in',s2:'Bring clothes for the water',g3:'Only bring drinks',s3:"That's all, nothing else needed",g4:'No glass bottles',s4:'Cans and plastic are perfect',
+soon:'The exact spot is coming soon. It will show up here, on this same link.',gcal:'Add to Google Calendar',ical:'Apple or other calendar',rsvp:'Are you coming?',yes:"I'm in",no:"Can't make it",id:'ID number',exn:'Their full name',exi:'Their ID number',rm:'Remove this person',add:'Add someone coming with you',priv:'Only the host sees ID numbers and plates.',car:'Are you bringing a car?',car1:'Yes',car0:'No, or riding with someone',plate:'License plate',up:'What are you up for?',drink:'What drinks are you bringing? (optional)',send:'Send my answer',sending:'Sending…',
+tally:(y,n)=>`${y} of ${n} confirmed. Tap your name to answer.`,wait:'Tap to confirm',going:'Going',out:"Can't make it",you:'Tap to change your answer',load:'Loading the guest list…',none:"The guest list isn't up yet. Check back soon.",fail:"The guest list didn't load.",retry:'Try again',days:n=>n>1?`${n} days to go`:n===1?'Tomorrow!':n===0?'Today!':'',
+eName:'Add their full name.',eId:'Check the ID number: 5 to 25 letters or numbers.',eCar:'Tell us if you are bringing a car.',ePlate:'Add your license plate.',eNet:"That didn't go through. Your answers are still here, so try again in a moment.",eTaken:'Someone already answered for this name from another phone. Message the host to reset it.',eList:"This name isn't on the guest list anymore. Message the host.",play:'Play',pause:'Pause',close:'Close',ev:'Birthday party',evd:'Only bring drinks (no glass bottles) and clothes for volleyball, soccer and pool.'},
+es:{gate:'Te agregaron a una fiesta privada',quiet:'Abrir sin sonido',sample:'Vista previa con invitados inventados. Las respuestas no se guardan.',type:'Fiesta privada',title:'Mi cumple',date:'Sábado 9 de enero',time:'10 a. m.',cta:'Confirmá que venís',bring:'Qué traer',tour:'De gira',mon:'Ene',tourt:'Sábado, 10 a. m.',feat:'Con la participación de',song:'Himno del cumple',artist:'Demasiado bajo',
+g0:'Voleibol',g1:'Fútbol',g2:'Piscina',s0:'Traé ropa para jugar',s1:'Traé ropa para jugar',s2:'Traé ropa para el agua',g3:'Solo traé bebidas',s3:'Eso es todo, nada más',g4:'Sin botellas de vidrio',s4:'Latas y plástico, perfecto',
+soon:'El punto exacto viene pronto. Va a aparecer aquí, en este mismo enlace.',gcal:'Agregar a Google Calendar',ical:'Apple u otro calendario',rsvp:'¿Venís?',yes:'¡Ahí estaré!',no:'No puedo ir',id:'Número de cédula',exn:'Su nombre completo',exi:'Su número de cédula',rm:'Quitar a esta persona',add:'Agregar a alguien que viene con vos',priv:'Solo quien organiza ve las cédulas y placas.',car:'¿Traés carro?',car1:'Sí',car0:'No, o voy con alguien',plate:'Número de placa',up:'¿A qué te apuntás?',drink:'¿Qué bebidas traés? (opcional)',send:'Enviar respuesta',sending:'Enviando…',
+tally:(y,n)=>`${y} de ${n} confirmados. Tocá tu nombre para responder.`,wait:'Tocá para confirmar',going:'Va',out:'No puede ir',you:'Tocá para cambiar tu respuesta',load:'Cargando la lista…',none:'La lista de invitados viene pronto.',fail:'No se pudo cargar la lista.',retry:'Intentar de nuevo',days:n=>n>1?`Faltan ${n} días`:n===1?'¡Es mañana!':n===0?'¡Es hoy!':'',
+eName:'Agregá su nombre completo.',eId:'Revisá la cédula: de 5 a 25 letras o números.',eCar:'Contanos si traés carro.',ePlate:'Agregá tu número de placa.',eNet:'No se pudo enviar. Tus respuestas siguen aquí, intentá de nuevo en un momento.',eTaken:'Alguien ya respondió por este nombre desde otro teléfono. Escribile a quien organiza para reiniciarlo.',eList:'Este nombre ya no está en la lista. Escribile a quien organiza.',play:'Reproducir',pause:'Pausar',close:'Cerrar',ev:'Fiesta de cumpleaños',evd:'Solo traer bebidas (sin botellas de vidrio) y ropa para voleibol, fútbol y piscina.'}};
+const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let lang=store.get('lang')||((navigator.language||'').startsWith('es')?'es':'en'),t=T[lang];
 
-// balls
-const spin=(n,s)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${i*360/n})">${s(i)}</g>`).join('');
-let uid=0;
-const wrap=(base,s)=>{const c='c'+uid++;return `<clipPath id="${c}"><circle r="98"/></clipPath><g clip-path="url(#${c})"><circle r="98" fill="${base}"/>${s}<path d="M-98 -20A98 98 0 1 0 70 -70A104 104 0 0 1 -98 -20Z" fill="#2a0711" opacity=".16"/><ellipse cx="-42" cy="-52" rx="24" ry="13" transform="rotate(-42 -42 -52)" fill="#fff" opacity=".55"/></g>`};
-const BALLS=[
-()=>wrap('#fff',spin(3,i=>`<path d="M0 0Q35 -45 0 -100A100 100 0 0 1 86.6 50Q21.5 52.8 0 0Z" fill="${['#ffd23f','#fff','#1d6fd8'][i]}"/><path d="M15 -22Q62 -44 40 -96M18 6Q72 -8 84 -60" fill="none" stroke="#2a0711" stroke-width="3.5"/><path d="M0 0Q35 -45 0 -100" fill="none" stroke="#2a0711" stroke-width="4.5"/>`)),
-()=>wrap('#fff','<path d="M0 -31L29.5 -9.6L18.2 25.1L-18.2 25.1L-29.5 -9.6Z" fill="#1c1420"/>'+spin(5,()=>'<path d="M0 -31V-62M0 -62L-32 -78M0 -62L32 -78" stroke="#1c1420" stroke-width="4.5"/><path d="M-22 -73L0 -62L22 -73L20 -104H-20Z" fill="#1c1420"/>')),
-()=>wrap('#fff',spin(6,i=>`<path d="M0 0Q26 -52 0 -100A100 100 0 0 1 86.6 -50Q58 -4 0 0Z" fill="${['#e8425f','#fff','#ffd23f','#fff','#12b5cf','#fff'][i]}"/>`)+'<circle r="13" fill="#fff"/>')];
-BALLS.forEach((b,i)=>$('k'+i).innerHTML=b());
+// track list
+const ICONS=['<circle cx="12" cy="12" r="9.5"/><path d="M12 12C13 8 11.5 4.5 9 3M12 12c4 1 7.500-.5 9-3M12 12c-3 2.800-3.300 6.500-2 9.200M7.500 3.700C8 7 6 10 2.800 11.500M21.300 13.500c-3 1.800-6.500 1.300-9.300-1.500M4 17.500c1-3.500 4-5.500 8-5.500"/>',
+'<circle cx="12" cy="12" r="9.500"/><path d="M12 8l3.800 2.800-1.450 4.400h-4.700L8.200 10.800z" fill="currentColor"/><path d="M12 8V4.800M12 4.800L9 2.900M12 4.800l3-1.900M15.800 10.800l3.100-1M18.900 9.800l.6-3.300M18.900 9.800l2.500 2.300M14.350 15.200l1.950 2.600M16.300 17.800l3.200-.3M16.300 17.800l-.9 3M9.650 15.200L7.700 17.800M7.700 17.800l-3.200-.3M7.700 17.800l.9 3M8.200 10.800l-3.100-1M5.100 9.800l-.6-3.300M5.100 9.800l-2.500 2.300"/>',
+'<circle cx="17.500" cy="8" r="2.200" fill="currentColor"/><path d="M4 13.500l5-3.500-2-3.500 5-1.500 3.500 8M2 17c1.700 0 1.700 1.300 3.300 1.300S7 17 8.700 17s1.600 1.300 3.300 1.300S13.700 17 15.300 17s1.700 1.300 3.400 1.300S20.300 17 22 17M2 21.300c1.700 0 1.700 1.200 3.300 1.200"/>',
+'<path d="M6 8h12l-1.300 13.500H7.300zM5 8h14M12 8l1.500-6H17M6.700 13h10.600"/>',
+'<path d="M10 2.500h4V7c0 1.500 2 2.500 2 5v9.500H8V12c0-2.500 2-3.500 2-5zM3 3l18 18"/>'],TINT=['#1d6fd8','#1a7f43','#0d8aa3','#b3541e','#c22f4c'];
+const tracks=()=>$('tracks').innerHTML=ICONS.map((p,i)=>`<li class="t"><span>${i+1}</span><span class="tile" style="background:${TINT[i]}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg></span><div><h3>${t['g'+i]}</h3><p>${t['s'+i]}</p></div></li>`).join('');
 
-// keep-it-up: seen from above, so height is size and the shadow slides away
-const ball=$('ball'),art=ball.querySelector('svg'),shade=ball.querySelector('i'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-let kind=0,n=0,best=store.get('best')||0,z=0,v=0,r=0,vr=0,last=0,live=false;
-const show=k=>{kind=k%3;art.innerHTML=BALLS[kind]()};show(0);
-const score=()=>$('score').firstChild.textContent=n?t.up(n,best):t.tap;
-const paint=()=>{art.style.transform=`translate(${-z*7}%,${-z*9}%) rotate(${r}deg) scale(${1+z*.26})`;shade.style.transform=`translate(${9+z*24}%,${11+z*28}%) scale(${1-z*.12})`};
-const tick=now=>{const d=Math.max(0,Math.min(.03,(now-last)/1000));last=now;v-=3.4*d;z+=v*d;r+=vr*d;
- if(z<=0&&v<0){z=0;if(n){n=0;score()}v=-v*.45;vr*=.5;if(v<.25){live=false;v=0}}paint();if(live)requestAnimationFrame(tick)};
-ball.onclick=()=>{n++;if(n>best){best=n;store.set('best',best)}if(n%5===0)show(kind+1);score();if(calm)return;
- v=1.75;vr=(Math.random()-.5)*420;if(!live){live=true;last=performance.now();requestAnimationFrame(tick)}};
+// sound
+const song=$('song'),PL='<svg viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z"/></svg>',PA='<svg viewBox="0 0 24 24"><path d="M6 4.500h4v15H6zM14 4.500h4v15h-4z"/></svg>';
+let ac;
+const boost=()=>{if(ac||!BOOST)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();const s=ac.createMediaElementSource(song),b=ac.createBiquadFilter(),w=ac.createWaveShaper(),g=ac.createGain();
+ b.type='lowshelf';b.frequency.value=140;b.gain.value=16;w.curve=Float32Array.from({length:1025},(_,i)=>Math.tanh((i/512-1)*3.500));g.gain.value=.85;s.connect(b).connect(w).connect(g).connect(ac.destination)};
+const toggle=()=>{if(!song.paused)return song.pause();try{boost();ac?.resume()}catch{}song.play().catch(()=>{})};
+const face=()=>{const on=!song.paused;for(const b of[$('play'),$('pp')]){b.innerHTML=on?PA:PL;b.setAttribute('aria-label',on?t.pause:t.play)}};
+song.onplay=song.onpause=song.onended=face;song.ontimeupdate=()=>$('prog').style.transform=`scaleX(${song.duration?song.currentTime/song.duration:0})`;
+$('play').onclick=$('pp').onclick=toggle;
+const enter=()=>{$('gate').hidden=true;$('page').inert=false;$('bar').inert=false;document.body.style.overflow='';$('play').focus({preventScroll:true})};
+$('page').inert=$('bar').inert=true;document.body.style.overflow='hidden';
+$('enter').onclick=()=>{toggle();enter()};$('quiet').onclick=enter;
 
-// people
-let people=[{name:'',id:''}];
-const drawPeople=()=>{const box=$('people'),yes=$('yes').checked;box.textContent='';
- people.slice(0,yes?10:1).forEach((p,i)=>{const row=document.createElement('div');row.className='person';if(!yes)row.style.gridTemplateColumns='minmax(0,1fr)';
-  for(const k of yes?['name','id']:['name']){const w=document.createElement('div'),l=document.createElement('label'),f=document.createElement('input');
-   f.type='text';f.id=k+i;f.maxLength=k==='id'?25:80;f.autocomplete=k==='name'&&!i?'name':'off';f.value=p[k];f.oninput=()=>{p[k]=f.value;f.removeAttribute('aria-invalid')};
-   l.className='f';l.htmlFor=f.id;l.textContent=t[k+(i?'2':'')];w.append(l,f);row.append(w)}
-  if(i){const b=document.createElement('button');b.type='button';b.className='link rm';b.textContent=t.rm;b.onclick=()=>{people.splice(i,1);drawPeople();$('add').focus()};row.append(b)}
-  box.append(row)});
- $('extra').hidden=!yes;$('add').hidden=people.length>=10};
-$('add').onclick=()=>{people.push({name:'',id:''});drawPeople();$('name'+(people.length-1)).focus()};
-$('yes').onchange=$('no').onchange=drawPeople;
-$('car1').onchange=$('car0').onchange=()=>{$('platebox').hidden=!$('car1').checked};
-$('plate').oninput=()=>$('plate').removeAttribute('aria-invalid');
+// guest list
+let guests=null,failed=false,mine=store.get('mine')||{};
+const HUES=['#f59b23','#8fd0ff','#ff9fb2','#c3f04f','#cbb2ff','#ffd23f','#7fe0c4'];
+const OK='<circle cx="12" cy="12" r="10" fill="currentColor" stroke="none"/><path d="M7.500 12.500l3 3 6-6.500" stroke="#121212"/>',PLUS='<circle cx="12" cy="12" r="9.500"/><path d="M12 7.500v9M7.500 12h9"/>',NO='<circle cx="12" cy="12" r="9.500"/><path d="M8 12h8"/>';
+const draw=()=>{const box=$('guests');box.textContent='';
+ if(!guests||!guests.length){$('tally').textContent=failed?t.fail:guests?t.none:t.load;if(failed){const b=el('button','pill line',t.retry);b.onclick=load;b.style.justifySelf='start';box.append(b)}return}
+ $('tally').textContent=t.tally(guests.filter(g=>g.answer==='yes').length,guests.length);
+ guests.forEach((g,i)=>{const b=el('button','g '+g.answer),a=el('span','av',g.name.split(' ').map(w=>[...w][0]).slice(0,2).join('').toUpperCase()),n=el('span');b.type='button';a.style.background=HUES[i%7];a.setAttribute('aria-hidden','true');
+  const s=g.answer==='yes'?t.going:g.answer==='no'?t.out:t.wait;n.append(el('b','',g.name),el('small','',s+(g.answer&&mine[g.name]?'. '+t.you:'')));b.append(a,n);b.insertAdjacentHTML('beforeend',`<svg class="i" viewBox="0 0 24 24" aria-hidden="true">${g.answer==='yes'?OK:g.answer==='no'?NO:PLUS}</svg>`);b.onclick=()=>openFor(g);box.append(b)})};
+const load=async()=>{failed=false;guests=null;draw();
+ if(PREVIEW)guests=[['Ana Mora','yes',0],['Luis Vargas','',1],['Sofi Rojas','yes',0],['Diego Solano','',0],['Mari Chaves','no',0],['Kevin Araya','',0]].map(([name,answer,extra])=>({name,answer,extra}));
+ else try{const r=await fetch('/api/rsvp'),d=await r.json();if(!d.ok)throw 0;guests=d.guests}catch{failed=true}draw()};
 
-// send
-let saved=store.get('rsvp');
-const err=(m,el)=>{$('err').textContent=m;$('err').hidden=!m;if(el){if(el.type==='text')el.setAttribute('aria-invalid','true');el.focus()}};
-const done=()=>{$('form').hidden=!!saved;$('done').hidden=!saved;if(!saved)return;$('dh').textContent=saved.coming?t.inH(saved.n):t.outH;$('dp').textContent=saved.coming?t.inP:t.outP;$('cal').hidden=!saved.coming};
+// answer form
+let cur=null,ex=[];
+const drawEx=()=>{const box=$('extra');box.textContent='';ex.forEach((p,i)=>{const d=el('div','ex');for(const k of['name','id']){const f=el('input'),l=el('label','f',k==='name'?t.exn:t.exi);f.type='text';f.id=k+(i+1);l.htmlFor=f.id;f.maxLength=k==='id'?25:80;f.autocomplete='off';f.value=p[k];f.oninput=()=>{p[k]=f.value;f.removeAttribute('aria-invalid')};d.append(l,f)}
+  const r=el('button','txt',t.rm);r.type='button';r.onclick=()=>{ex.splice(i,1);drawEx();$('add').focus()};d.append(r);box.append(d)});$('add').hidden=!cur||ex.length>=cur.extra};
+const sync=()=>{$('more').hidden=!$('yes').checked;$('platebox').hidden=!$('car1').checked};
+const err=(m,f)=>{$('err').textContent=m;$('err').hidden=!m;if(f){if(f.type==='text')f.setAttribute('aria-invalid','true');f.focus()}};
+const openFor=g=>{cur=g;ex=[];$('form').reset();document.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));if(g.answer==='no')$('no').checked=true;$('who').textContent=g.name;err(g.answer&&!mine[g.name]&&!PREVIEW?t.eTaken:'');$('send').disabled=!!(g.answer&&!mine[g.name]&&!PREVIEW);drawEx();sync();$('dlg').showModal()};
+$('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
+$('yes').onchange=$('no').onchange=$('car1').onchange=$('car0').onchange=sync;
+$('id0').oninput=$('plate').oninput=e=>e.target.removeAttribute('aria-invalid');
+$('add').onclick=()=>{ex.push({name:'',id:''});drawEx();$('name'+ex.length).focus()};
+const goodId=v=>/^[\p{L}\d .-]{5,25}$/u.test(v)&&/\d/.test(v);
 const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(12)),b=>b.toString(16).padStart(2,'0')).join('');
-let rsvpId=saved?.rsvpId||newId();
-$('form').onsubmit=async e=>{e.preventDefault();err('');const coming=$('yes').checked,list=people.slice(0,coming?10:1).map(p=>({name:p.name.trim(),id:coming?p.id.trim():''}));
- for(let i=0;i<list.length;i++){if(list[i].name.length<2)return err(t.eName,$('name'+i));if(coming&&!(/^[\p{L}\d .-]{5,25}$/u.test(list[i].id)&&/\d/.test(list[i].id)))return err(t.eId,$('id'+i))}
- if(coming&&!$('car1').checked&&!$('car0').checked)return err(t.eCar,$('car1'));
- const plate=coming&&$('car1').checked?$('plate').value.trim().toUpperCase():'';if(coming&&$('car1').checked&&plate.length<3)return err(t.ePlate,$('plate'));
- const b=$('send');b.disabled=true;b.textContent=t.sending;
- try{if(!PREVIEW){const res=await fetch('/api/rsvp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rsvpId,coming,people:list,plate,games:[...document.querySelectorAll('[name=game]:checked')].map(x=>x.value),drinks:$('drink').value,website:$('website').value})});
-   if(!res.ok||!(await res.json()).ok)throw 0}
-  saved={rsvpId,coming,n:list.length};if(!PREVIEW)store.set('rsvp',saved);done();$('done').focus({preventScroll:true});$('pool').scrollIntoView()}
- catch{err(t.eNet)}
+$('form').onsubmit=async e=>{e.preventDefault();err('');const g=cur,coming=$('yes').checked,id=$('id0').value.trim(),car=$('car1').checked,plate=$('plate').value.trim();
+ if(coming){if(!goodId(id))return err(t.eId,$('id0'));for(let i=0;i<ex.length;i++){if(ex[i].name.trim().length<2)return err(t.eName,$('name'+(i+1)));if(!goodId(ex[i].id.trim()))return err(t.eId,$('id'+(i+1)))}
+  if(!car&&!$('car0').checked)return err(t.eCar,$('car1'));if(car&&plate.length<3)return err(t.ePlate,$('plate'))}
+ const b=$('send'),code=mine[g.name]||newId();b.disabled=true;b.textContent=t.sending;
+ // Remember the code first, so a lost reply can still be retried from this phone.
+ if(!PREVIEW){mine[g.name]=code;store.set('mine',mine)}
+ try{if(PREVIEW)g.answer=coming?'yes':'no';
+  else{const r=await fetch('/api/rsvp',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({rsvpId:code,name:g.name,coming,id:coming?id:'',extra:coming?ex:[],plate:coming&&car?plate:'',games:[...document.querySelectorAll('[name=game]:checked')].map(x=>x.value),drinks:$('drink').value,website:$('website').value})}),d=await r.json();
+   if(!d.ok)throw d.error;guests=d.guests}
+  draw();$('dlg').close()}
+ catch(x){if(x==='already_answered'||x==='not_invited'){delete mine[g.name];store.set('mine',mine)}err(x==='already_answered'?t.eTaken:x==='not_invited'?t.eList:t.eNet)}
  b.disabled=false;b.textContent=t.send};
-$('edit').onclick=()=>{$('form').hidden=false;$('done').hidden=true;$('yes').focus()};
 
 const setLang=()=>{t=T[lang];document.documentElement.lang=lang;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);
- $('lang').textContent=lang==='en'?'Español':'English';$('lang').lang=lang==='en'?'es':'en';ball.setAttribute('aria-label',t.ball);
- const now=new Date(),d=Math.round((new Date(2027,0,9)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);$('count').textContent=t.days(d);
+ $('lang').textContent=lang==='en'?'Español':'English';$('lang').lang=lang==='en'?'es':'en';$('enter').setAttribute('aria-label',t.play);$('x').setAttribute('aria-label',t.close);
+ const now=new Date();$('count').textContent=t.days(Math.round((new Date(2027,0,9)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5));
  const has=PARTY.lat!=null&&PARTY.lng!=null,q=PARTY.lat+','+PARTY.lng;$('where').textContent=has?PARTY.place:t.soon;
- $('map').innerHTML=has?`<iframe title="Map" loading="lazy" src="https://www.google.com/maps?q=${q}&z=16&output=embed"></iframe><a class="btn" target="_blank" rel="noopener" href="https://waze.com/ul?ll=${q}&navigate=yes">Waze</a><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Google Maps</a>`:'';
- $('gcal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:t.ev,dates:'20270109T110000/20270109T110000',details:t.evd,location:has?q:'Guayabos'});
- err('');score();drawPeople();done()};
+ $('map').innerHTML=has?`<iframe title="Map" loading="lazy" src="https://www.google.com/maps?q=${q}&z=16&output=embed"></iframe><a class="pill" target="_blank" rel="noopener" href="https://waze.com/ul?ll=${q}&navigate=yes">Waze</a><a class="pill" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${q}">Google Maps</a>`:'';
+ $('gcal').href='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:t.ev,dates:'20270109T100000/20270109T100000',details:t.evd,location:has?q:'Guayabos'});
+ tracks();face();draw()};
 $('lang').onclick=()=>{lang=lang==='en'?'es':'en';store.set('lang',lang);setLang()};
-$('sample').hidden=!PREVIEW;setLang();
+$('sample').hidden=!PREVIEW;setLang();load();
 }</script></body></html>
