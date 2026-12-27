@@ -22,7 +22,7 @@ svg.i{width:24px;height:24px;display:block;flex:none;fill:none;stroke:currentCol
 .pill.line{background:none;color:#fff;box-shadow:inset 0 0 0 1px #878787}
 .pill:active,.play:active{transform:scale(.97)}
 .play{width:56px;height:56px;border-radius:50%;border:0;display:grid;place-items:center;flex:none;padding:0}
-.play svg,#pp svg{width:26px;height:26px;fill:currentColor;display:block}
+.play svg{width:26px;height:26px;fill:currentColor;display:block}#pp svg{width:22px;height:22px;fill:currentColor;display:block}
 .dim{color:var(--dim)}
 #gate{position:fixed;inset:0;z-index:9;background:linear-gradient(var(--top),#3a121b 55%,var(--bg));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;text-align:center;padding:24px}
 #gate img{width:min(68vw,42svh);aspect-ratio:1;object-fit:cover;border-radius:8px;box-shadow:0 16px 50px #0009}
@@ -63,7 +63,7 @@ ol,ul{list-style:none;margin:0;padding:0}
 #bar{position:fixed;z-index:5;left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right));bottom:max(8px,env(safe-area-inset-bottom));background:#53202c;border-radius:8px;padding:8px 10px;display:flex;align-items:center;gap:12px;max-width:1080px;margin:auto;overflow:hidden}
 #bar img{width:44px;height:44px;border-radius:4px;object-fit:cover}#bar div{flex:1;line-height:1.3}
 #bar b,#bar span{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#bar b{font-weight:700}#bar span{color:#e3c6cc}
-#pp{width:44px;height:44px;border:0;background:none;padding:0;display:grid;place-items:center}
+#pp{min-height:44px;border:0;border-radius:99px;background:#fff;color:#000;padding:0 18px 0 12px;display:flex;align-items:center;gap:6px;font-weight:700;flex:none}
 #prog{position:absolute;left:10px;right:10px;bottom:0;height:3px;background:#fff;transform-origin:left;transform:scaleX(0)}
 dialog{border:0;padding:0;background:var(--card);color:#fff;width:min(100%,520px);max-width:none;max-height:92dvh;border-radius:16px;margin:auto}
 dialog::backdrop{background:#000b}
@@ -127,12 +127,12 @@ const T={en:{gate:"You've been added to a private party",quiet:'Open without sou
 g0:'Volleyball',g1:'Soccer',g2:'Pool',s0:'Bring clothes to play in',s1:'Bring clothes to play in',s2:'Bring clothes for the water',g3:'Only bring drinks',s3:"That's all, nothing else needed",g4:'No glass bottles',s4:'Cans and plastic are perfect',
 soon:'The exact spot is coming soon. It will show up here, on this same link.',gcal:'Add to Google Calendar',ical:'Apple or other calendar',rsvp:'Are you coming?',yes:"I'm in",no:"Can't make it",id:'ID number',exn:'Their full name',exi:'Their ID number',rm:'Remove this person',add:'Add someone coming with you',priv:'Only the host sees ID numbers and plates.',car:'Are you bringing a car?',car1:'Yes',car0:'No, or riding with someone',plate:'License plate',up:'What are you up for?',drink:'What drinks are you bringing? (optional)',send:'Send my answer',sending:'Sending…',
 tally:(y,n)=>`${y} of ${n} confirmed. Tap your name to answer.`,wait:'Tap to confirm',going:'Going',out:"Can't make it",you:'Tap to change your answer',load:'Loading the guest list…',none:"The guest list isn't up yet. Check back soon.",fail:"The guest list didn't load.",retry:'Try again',days:n=>n>1?`${n} days to go`:n===1?'Tomorrow!':n===0?'Today!':'',
-eName:'Add their full name.',eId:'Check the ID number: 5 to 25 letters or numbers.',eCar:'Tell us if you are bringing a car.',ePlate:'Add your license plate.',eNet:"That didn't go through. Your answers are still here, so try again in a moment.",eTaken:'Someone already answered for this name from another phone. Message the host to reset it.',eList:"This name isn't on the guest list anymore. Message the host.",play:'Play',pause:'Pause',close:'Close',ev:'Birthday party',evd:'Only bring drinks (no glass bottles) and clothes for volleyball, soccer and pool.'},
+eName:'Add their full name.',eId:'Check the ID number: 5 to 25 letters or numbers.',eCar:'Tell us if you are bringing a car.',ePlate:'Add your license plate.',eNet:"That didn't go through. Your answers are still here, so try again in a moment.",eTaken:'Someone already answered for this name from another phone. Message the host to reset it.',eList:"This name isn't on the guest list anymore. Message the host.",play:'Play',pause:'Stop',close:'Close',ev:'Birthday party',evd:'Only bring drinks (no glass bottles) and clothes for volleyball, soccer and pool.'},
 es:{gate:'Te agregaron a una fiesta privada',quiet:'Abrir sin sonido',sample:'Vista previa con invitados inventados. Las respuestas no se guardan.',type:'Fiesta privada',title:'Mi cumple',date:'Sábado 9 de enero',time:'10 a. m.',cta:'Confirmá que venís',bring:'Qué traer',tour:'De gira',mon:'Ene',tourt:'Sábado, 10 a. m.',feat:'Con la participación de',song:'Himno del cumple',artist:'Demasiado bajo',
 g0:'Voleibol',g1:'Fútbol',g2:'Piscina',s0:'Traé ropa para jugar',s1:'Traé ropa para jugar',s2:'Traé ropa para el agua',g3:'Solo traé bebidas',s3:'Eso es todo, nada más',g4:'Sin botellas de vidrio',s4:'Latas y plástico, perfecto',
 soon:'El punto exacto viene pronto. Va a aparecer aquí, en este mismo enlace.',gcal:'Agregar a Google Calendar',ical:'Apple u otro calendario',rsvp:'¿Venís?',yes:'¡Ahí estaré!',no:'No puedo ir',id:'Número de cédula',exn:'Su nombre completo',exi:'Su número de cédula',rm:'Quitar a esta persona',add:'Agregar a alguien que viene con vos',priv:'Solo quien organiza ve las cédulas y placas.',car:'¿Traés carro?',car1:'Sí',car0:'No, o voy con alguien',plate:'Número de placa',up:'¿A qué te apuntás?',drink:'¿Qué bebidas traés? (opcional)',send:'Enviar respuesta',sending:'Enviando…',
 tally:(y,n)=>`${y} de ${n} confirmados. Tocá tu nombre para responder.`,wait:'Tocá para confirmar',going:'Va',out:'No puede ir',you:'Tocá para cambiar tu respuesta',load:'Cargando la lista…',none:'La lista de invitados viene pronto.',fail:'No se pudo cargar la lista.',retry:'Intentar de nuevo',days:n=>n>1?`Faltan ${n} días`:n===1?'¡Es mañana!':n===0?'¡Es hoy!':'',
-eName:'Agregá su nombre completo.',eId:'Revisá la cédula: de 5 a 25 letras o números.',eCar:'Contanos si traés carro.',ePlate:'Agregá tu número de placa.',eNet:'No se pudo enviar. Tus respuestas siguen aquí, intentá de nuevo en un momento.',eTaken:'Alguien ya respondió por este nombre desde otro teléfono. Escribile a quien organiza para reiniciarlo.',eList:'Este nombre ya no está en la lista. Escribile a quien organiza.',play:'Reproducir',pause:'Pausar',close:'Cerrar',ev:'Fiesta de cumpleaños',evd:'Solo traer bebidas (sin botellas de vidrio) y ropa para voleibol, fútbol y piscina.'}};
+eName:'Agregá su nombre completo.',eId:'Revisá la cédula: de 5 a 25 letras o números.',eCar:'Contanos si traés carro.',ePlate:'Agregá tu número de placa.',eNet:'No se pudo enviar. Tus respuestas siguen aquí, intentá de nuevo en un momento.',eTaken:'Alguien ya respondió por este nombre desde otro teléfono. Escribile a quien organiza para reiniciarlo.',eList:'Este nombre ya no está en la lista. Escribile a quien organiza.',play:'Reproducir',pause:'Parar',close:'Cerrar',ev:'Fiesta de cumpleaños',evd:'Solo traer bebidas (sin botellas de vidrio) y ropa para voleibol, fútbol y piscina.'}};
 const $=i=>document.getElementById(i),el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let lang=store.get('lang')||((navigator.language||'').startsWith('es')?'es':'en'),t=T[lang];
@@ -146,14 +146,16 @@ const ICONS=['<circle cx="12" cy="12" r="9.5"/><path d="M12 12C13 8 11.5 4.5 9 3
 const tracks=()=>$('tracks').innerHTML=ICONS.map((p,i)=>`<li class="t"><span>${i+1}</span><span class="tile" style="background:${TINT[i]}"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">${p}</svg></span><div><h3>${t['g'+i]}</h3><p>${t['s'+i]}</p></div></li>`).join('');
 
 // sound
-const song=$('song'),PL='<svg viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z"/></svg>',PA='<svg viewBox="0 0 24 24"><path d="M6 4.500h4v15H6zM14 4.500h4v15h-4z"/></svg>';
+const song=$('song'),PL='<svg viewBox="0 0 24 24"><path d="M7 4.500v15l13-7.500z"/></svg>',PA='<svg viewBox="0 0 24 24"><path d="M5.500 5.500h13v13h-13z"/></svg>';
 let ac;
 const boost=()=>{if(ac||!BOOST)return;const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();const s=ac.createMediaElementSource(song),b=ac.createBiquadFilter(),w=ac.createWaveShaper(),g=ac.createGain();
  b.type='lowshelf';b.frequency.value=140;b.gain.value=16;w.curve=Float32Array.from({length:1025},(_,i)=>Math.tanh((i/512-1)*3.500));g.gain.value=.85;s.connect(b).connect(w).connect(g).connect(ac.destination)};
 const toggle=()=>{if(!song.paused)return song.pause();try{boost();ac?.resume()}catch{}song.play().catch(()=>{})};
-const face=()=>{const on=!song.paused;for(const b of[$('play'),$('pp')]){b.innerHTML=on?PA:PL;b.setAttribute('aria-label',on?t.pause:t.play)}};
+const face=()=>{const on=!song.paused;for(const b of[$('play'),$('pp')]){b.innerHTML=on?PA:PL;b.setAttribute('aria-label',on?t.pause:t.play)}$('pp').append(on?t.pause:t.play)};
 song.onplay=song.onpause=song.onended=face;song.ontimeupdate=()=>$('prog').style.transform=`scaleX(${song.duration?song.currentTime/song.duration:0})`;
 $('play').onclick=$('pp').onclick=toggle;
+// Quiet while someone fills in the form or leaves the page.
+document.addEventListener('visibilitychange',()=>{if(document.hidden)song.pause()});
 const enter=()=>{$('gate').hidden=true;$('page').inert=false;$('bar').inert=false;document.body.style.overflow='';$('play').focus({preventScroll:true})};
 $('page').inert=$('bar').inert=true;document.body.style.overflow='hidden';
 $('enter').onclick=()=>{toggle();enter()};$('quiet').onclick=enter;
@@ -177,7 +179,7 @@ const drawEx=()=>{const box=$('extra');box.textContent='';ex.forEach((p,i)=>{con
   const r=el('button','txt',t.rm);r.type='button';r.onclick=()=>{ex.splice(i,1);drawEx();$('add').focus()};d.append(r);box.append(d)});$('add').hidden=!cur||ex.length>=cur.extra};
 const sync=()=>{$('more').hidden=!$('yes').checked;$('platebox').hidden=!$('car1').checked};
 const err=(m,f)=>{$('err').textContent=m;$('err').hidden=!m;if(f){if(f.type==='text')f.setAttribute('aria-invalid','true');f.focus()}};
-const openFor=g=>{cur=g;ex=[];$('form').reset();document.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));if(g.answer==='no')$('no').checked=true;$('who').textContent=g.name;err(g.answer&&!mine[g.name]&&!PREVIEW?t.eTaken:'');$('send').disabled=!!(g.answer&&!mine[g.name]&&!PREVIEW);drawEx();sync();$('dlg').showModal()};
+const openFor=g=>{cur=g;ex=[];$('form').reset();document.querySelectorAll('[aria-invalid]').forEach(e=>e.removeAttribute('aria-invalid'));if(g.answer==='no')$('no').checked=true;$('who').textContent=g.name;err(g.answer&&!mine[g.name]&&!PREVIEW?t.eTaken:'');$('send').disabled=!!(g.answer&&!mine[g.name]&&!PREVIEW);drawEx();sync();song.pause();$('dlg').showModal()};
 $('x').onclick=()=>$('dlg').close();$('dlg').onclick=e=>{if(e.target===$('dlg'))$('dlg').close()};
 $('yes').onchange=$('no').onchange=$('car1').onchange=$('car0').onchange=sync;
 $('id0').oninput=$('plate').oninput=e=>e.target.removeAttribute('aria-invalid');
